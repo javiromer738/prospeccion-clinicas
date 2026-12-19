@@ -24,6 +24,9 @@ enum PageKind {
   COUNTRY
   THEME
   DIRECTOR
+  SIMILAR
+  GENRE_PAIR
+  YEAR
 }
 
 enum PageStatus {

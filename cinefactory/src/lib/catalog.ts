@@ -29,6 +29,9 @@ export function parseCatalog(raw = CATALOG): CatalogMovie[] {
   return out;
 }
 
+/** Versión del catálogo base: cambia cuando se añaden lotes, y la fábrica sincroniza sola. */
+export const CATALOG_VERSION = 1;
+
 /** Inserta o actualiza el catálogo base. Devuelve cuántas películas había nuevas. */
 export async function syncCatalog(client: PrismaClient) {
   const movies = parseCatalog();

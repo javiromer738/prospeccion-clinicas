@@ -50,7 +50,7 @@ export const COUNTRY_BY_CODE = Object.fromEntries(COUNTRIES.map((c) => [c.code, 
 const EXTRA_COUNTRY_NAMES: Record<string, string> = {
   AU: "Australia", NZ: "Nueva Zelanda", CN: "China", TW: "Taiwán", ID: "Indonesia", CA: "Canadá", BR: "Brasil", DK: "Dinamarca",
   NO: "Noruega", PL: "Polonia", NL: "Países Bajos", AT: "Austria", CH: "Suiza", CU: "Cuba", CO: "Colombia", CL: "Chile",
-  PE: "Perú", VE: "Venezuela", EC: "Ecuador", UY: "Uruguay", PT: "Portugal", BE: "Bélgica", IE: "Irlanda", ZZ: "Desconocido",
+  PE: "Perú", IR: "Irán", IN: "India", ZA: "Sudáfrica", MK: "Macedonia del Norte", UA: "Ucrania", GR: "Grecia", VE: "Venezuela", EC: "Ecuador", UY: "Uruguay", PT: "Portugal", BE: "Bélgica", IE: "Irlanda", ZZ: "Desconocido",
 };
 export const countryName = (code: string) => COUNTRY_BY_CODE[code]?.name ?? EXTRA_COUNTRY_NAMES[code] ?? code;
 
@@ -114,5 +114,28 @@ export const PAGE_STATUS_LABEL: Record<string, string> = {
 };
 export const PAGE_KIND_LABEL: Record<string, string> = {
   GENRE: "Género", GENRE_DECADE: "Género × década", GENRE_COUNTRY: "Género × país", DECADE: "Década",
-  COUNTRY: "País", THEME: "Temática", DIRECTOR: "Director/a",
+  COUNTRY: "País", THEME: "Temática", DIRECTOR: "Director/a", SIMILAR: "Parecidas a", GENRE_PAIR: "Mezcla de géneros", YEAR: "Año",
+};
+
+/** Nombre corto de cada género para combinarlos: «películas de terror y ciencia ficción». */
+export const GENRE_SHORT: Partial<Record<GenreKey, string>> = {
+  ACTION: "acción", COMEDY: "comedia", HORROR: "terror", THRILLER: "suspense", SCIFI: "ciencia ficción", DRAMA: "drama",
+  ROMANCE: "romance", FANTASY: "fantasía", ADVENTURE: "aventuras", MYSTERY: "misterio", PSYCH_THRILLER: "thriller psicológico",
+  ANIMATION: "animación", HISTORICAL: "historia", WAR: "guerra", WESTERN: "western", CRIME: "crimen", MUSICAL: "musical",
+};
+
+/** Combinaciones con nombre propio en español. Clave: los dos géneros en el orden de GENRES. */
+export const GENRE_PAIR_NAMES: Record<string, { noun: string; gender: "f" | "m" }> = {
+  "ACTION+COMEDY": { noun: "comedias de acción", gender: "f" },
+  "COMEDY+HORROR": { noun: "comedias de terror", gender: "f" },
+  "COMEDY+DRAMA": { noun: "comedias dramáticas", gender: "f" },
+  "COMEDY+ROMANCE": { noun: "comedias románticas", gender: "f" },
+  "COMEDY+CRIME": { noun: "comedias policíacas", gender: "f" },
+  "HORROR+SCIFI": { noun: "películas de terror y ciencia ficción", gender: "f" },
+  "DRAMA+ROMANCE": { noun: "dramas románticos", gender: "m" },
+  "DRAMA+HISTORICAL": { noun: "dramas históricos", gender: "m" },
+  "DRAMA+WAR": { noun: "dramas bélicos", gender: "m" },
+  "ROMANCE+MUSICAL": { noun: "musicales románticos", gender: "m" },
+  "ANIMATION+FAMILY": { noun: "películas de animación para toda la familia", gender: "f" },
+  "DRAMA+CRIME": { noun: "dramas criminales", gender: "m" },
 };

@@ -45,6 +45,7 @@ const EVENT_PILL: Record<string, { text: string; cls: string }> = {
   PUBLISHED: { text: "Publicada", cls: "bg-good/15 text-[#4fd463]" },
   REVIEW: { text: "Por aprobar", cls: "bg-warning/15 text-warning" },
   REJECTED: { text: "Descartada", cls: "bg-critical/15 text-[#ff8b8b]" },
+  CATALOG: { text: "Catálogo", cls: "bg-[#338ced]/15 text-[#7db6f5]" },
 };
 
 const COLUMNS: { key: keyof Live["columns"]; label: string; active: boolean; working: string }[] = [

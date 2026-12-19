@@ -3,7 +3,7 @@ import { db } from "./db";
 
 export const DEFAULTS = {
   site: { name: "CineTop", tagline: "Las mejores películas de cada género, elegidas una a una" },
-  factory: { enabled: true, pagesPerDay: 10, autoPublish: true, minItems: 6, maxItems: 15, minQuality: 60, maxOverlap: 0.8, pace: "spread" as "spread" | "asap" },
+  factory: { enabled: true, pagesPerDay: 30, autoPublish: true, minItems: 6, maxItems: 15, minQuality: 60, maxOverlap: 0.8, pace: "spread" as "spread" | "asap" },
   legal: { owner: "", taxId: "", email: "", address: "" },
   ads: { adsenseClient: "", adsenseSlot: "" },
   alerts: { noTrafficDays: 3 },

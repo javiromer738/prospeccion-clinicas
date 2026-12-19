@@ -1,10 +1,10 @@
 import "server-only";
 import type { PageKind, RunTrigger } from "@/generated/prisma/enums";
 import { db } from "./db";
-import { syncCatalog } from "./catalog";
+import { CATALOG_VERSION, syncCatalog } from "./catalog";
 import { buildBlurb, buildIntro, wordCount, type Mov } from "./content";
 import { slugify } from "./format";
-import { COUNTRIES, decadeLabel, GENRES, genreNounForCountry, THEMES } from "./labels";
+import { COUNTRIES, decadeLabel, GENRE_PAIR_NAMES, GENRE_SHORT, GENRES, genreNounForCountry, THEMES } from "./labels";
 import { getSetting } from "./settings";
 import { pingIndexNow, siteUrl } from "./site";
 
@@ -13,15 +13,19 @@ export type Candidate = {
   gender: "f" | "m"; movies: Mov[]; priority: number;
 };
 
-const KIND_PRIORITY: Record<PageKind, number> = { GENRE: 0, THEME: 1, DECADE: 2, COUNTRY: 3, GENRE_DECADE: 4, GENRE_COUNTRY: 5, DIRECTOR: 6 };
+const KIND_PRIORITY: Record<PageKind, number> = { GENRE: 0, THEME: 1, GENRE_PAIR: 2, DECADE: 3, COUNTRY: 4, GENRE_DECADE: 5, GENRE_COUNTRY: 6, YEAR: 7, DIRECTOR: 8, SIMILAR: 9 };
 
 /** Genera todas las páginas posibles a partir del catálogo actual. */
 export function buildCandidates(movies: Mov[], cfg: { minItems: number; maxItems: number }): Candidate[] {
   const out: Candidate[] = [];
-  const add = (c: Omit<Candidate, "movies" | "priority">, pool: Mov[]) => {
+  const slugs = new Set<string>();
+  const add = (c: Omit<Candidate, "movies" | "priority">, pool: Mov[], opts: { presorted?: boolean; max?: number } = {}) => {
     if (pool.length < cfg.minItems) return;
     c.slug = slugify(`mejores ${c.topic}`);
-    const sorted = [...pool].sort((a, b) => b.editorialScore - a.editorialScore || a.year - b.year).slice(0, cfg.maxItems);
+    if (slugs.has(c.slug)) c.slug = `${c.slug}-${slugs.size}`;
+    slugs.add(c.slug);
+    const ordered = opts.presorted ? pool : [...pool].sort((a, b) => b.editorialScore - a.editorialScore || a.year - b.year);
+    const sorted = ordered.slice(0, opts.max ?? cfg.maxItems);
     const avg = sorted.reduce((s, m) => s + m.editorialScore, 0) / sorted.length;
     out.push({ ...c, movies: sorted, priority: KIND_PRIORITY[c.kind] * 1000 - avg });
   };
@@ -52,6 +56,41 @@ export function buildCandidates(movies: Mov[], cfg: { minItems: number; maxItems
   movies.forEach((m) => m.directors.split(",").forEach((d) => { const k = d.trim(); directors.set(k, [...(directors.get(k) ?? []), m]); }));
   for (const [d, pool] of directors) {
     add({ slug: "", kind: "DIRECTOR", criteria: { director: d }, topic: `películas de ${d}`, topicShort: `películas de ${d}`, angle: "", gender: "f" }, pool);
+  }
+  // Mezcla de dos géneros: «comedias de terror», «películas de acción y ciencia ficción»…
+  GENRES.forEach((a, i) => GENRES.slice(i + 1).forEach((b) => {
+    if (!GENRE_SHORT[a.key] || !GENRE_SHORT[b.key]) return;
+    const named = GENRE_PAIR_NAMES[`${a.key}+${b.key}`];
+    const noun = named?.noun ?? `películas de ${GENRE_SHORT[a.key]} y ${GENRE_SHORT[b.key]}`;
+    add({ slug: "", kind: "GENRE_PAIR", criteria: { genre: a.key, genre2: b.key }, topic: noun, topicShort: noun, angle: "", gender: named?.gender ?? "f" },
+      movies.filter((m) => m.genres.includes(a.key) && m.genres.includes(b.key)));
+  }));
+  // Por año
+  for (const y of [...new Set(movies.map((m) => m.year))]) {
+    add({ slug: "", kind: "YEAR", criteria: { year: y }, topic: `películas de ${y}`, topicShort: `películas de ${y}`, angle: "", gender: "f" }, movies.filter((m) => m.year === y));
+  }
+  // «Películas parecidas a X»: para cada película destacada, las más afines por género, temas, época y dirección
+  const GENERIC_TAGS = new Set(["blanco-y-negro", "ganadora-del-oscar"]);
+  const ownTags = (x: Mov) => x.tags.filter((t) => !GENERIC_TAGS.has(t));
+  for (const m of movies.filter((x) => x.editorialScore >= 80)) {
+    const primary = m.genres[0];
+    const mTags = ownTags(m);
+    const scored = movies
+      .filter((o) => o.id !== m.id && o.genres.includes(primary))
+      .map((o) => {
+        const g = o.genres.filter((x) => m.genres.includes(x)).length;
+        const t = ownTags(o).filter((x) => mTags.includes(x)).length;
+        const era = Math.abs(o.year - m.year) <= 15 ? 1 : 0;
+        const dir = o.directors.split(",").some((d) => m.directors.includes(d.trim())) ? 1 : 0;
+        const country = o.countries.split(",")[0] === m.countries.split(",")[0] ? 1 : 0;
+        // Afinidad real: además del género principal, otro género, una temática o la misma dirección
+        const related = (g >= 2 && primary !== "DRAMA") || t >= 1 || dir === 1;
+        return { o, related, sim: 3 * (g - 1) + 2 * t + era + 2 * dir + country };
+      })
+      .filter((x) => x.related && x.sim >= 3)
+      .sort((a, b) => b.sim - a.sim || b.o.editorialScore - a.o.editorialScore);
+    add({ slug: "", kind: "SIMILAR", criteria: { similarTo: m.id, similarTitle: m.title }, topic: `películas parecidas a «${m.title}»`, topicShort: `películas parecidas a «${m.title}»`, angle: "", gender: "f" },
+      scored.map((x) => x.o), { presorted: true, max: 10 });
   }
   return out.sort((a, b) => a.priority - b.priority);
 }
@@ -90,6 +129,12 @@ export function subtitleFor(kind: PageKind, criteria: Record<string, string | nu
   const c = criteria.country ? COUNTRIES.find((x) => x.code === criteria.country)?.name : undefined;
   const d = criteria.decade ? `años ${String(criteria.decade).slice(2)}` : undefined;
   if (kind === "THEME") return "Temática";
+  if (kind === "SIMILAR") return `Si te gustó «${criteria.similarTitle}»`;
+  if (kind === "YEAR") return `Año ${criteria.year}`;
+  if (kind === "GENRE_PAIR") {
+    const g2 = GENRES.find((x) => x.key === criteria.genre2)?.label;
+    return [g, g2].filter(Boolean).join(" + ");
+  }
   if (kind === "DIRECTOR") return "Director/a";
   return [g, d, c].filter(Boolean).join(" · ") || "Todas las películas";
 }
@@ -110,7 +155,13 @@ async function genreBoost(): Promise<Map<string, number>> {
 
 export async function getFactoryState() {
   const cfg = await getSetting("factory");
-  if ((await db.movie.count()) === 0) await syncCatalog(db); // primer arranque: carga el catálogo base
+  // Carga el catálogo base en el primer arranque y añade los lotes nuevos cuando cambia de versión
+  const synced = await db.setting.findUnique({ where: { key: "catalogVersion" } });
+  if (Number(synced?.value ?? 0) < CATALOG_VERSION || (await db.movie.count()) === 0) {
+    const r = await syncCatalog(db);
+    await db.setting.upsert({ where: { key: "catalogVersion" }, create: { key: "catalogVersion", value: CATALOG_VERSION }, update: { value: CATALOG_VERSION } });
+    if (r.created) await logEvent(null, `Catálogo ampliado: ${r.created} películas nuevas`, "CATALOG", `${r.total} en total`);
+  }
   const movies = (await db.movie.findMany()) as unknown as Mov[];
   const candidates = buildCandidates(movies, cfg);
   const existing = new Set((await db.page.findMany({ select: { slug: true } })).map((p) => p.slug));
