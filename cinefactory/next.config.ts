@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   serverExternalPackages: ["pdfkit"],
   poweredByHeader: false,
+  // Hostinger bloquea las conexiones locales por TCP durante la compilación: ejecutar los loaders en hilos.
+  experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   turbopack: {
     rules: {
       "*.css": {
