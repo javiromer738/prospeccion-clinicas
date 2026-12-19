@@ -46,7 +46,7 @@ npm run dev
    - `SITE_URL=https://tu-dominio.com`
    - `FACTORY_CRON_TOKEN=<cadena aleatoria larga>`
    - Opcional: `INDEXNOW_KEY=<cadena aleatoria>` (avisa a Bing al publicar)
-4. **Primer acceso:** abre `https://tu-dominio.com/panel`. Al no haber usuarios, te pedirá crear la cuenta de administración.
+4. **Primer acceso:** abre `https://tu-dominio.com/panel`. Al no haber usuarios, te pedirá crear la cuenta de administración; el «código de instalación» es el valor de `FACTORY_CRON_TOKEN`.
 5. **Producción diaria:** hPanel → Avanzado → Tareas Cron, una vez al día:
    `curl -s "https://tu-dominio.com/api/factory/run?token=TU_TOKEN"`
 6. **Google:** da de alta el dominio en Search Console y envía `https://tu-dominio.com/sitemap.xml` (ver Panel → Google y SEO).

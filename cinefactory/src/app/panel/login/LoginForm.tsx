@@ -26,6 +26,7 @@ export function SetupForm() {
   return (
     <form action={action} className="space-y-4">
       <p className="text-sm text-ink-2">Primer arranque: crea la cuenta de administración. Solo se puede hacer una vez.</p>
+      <div><label className="label" htmlFor="setupCode">Código de instalación</label><input id="setupCode" name="setupCode" type="password" required autoComplete="off" className="input" /><p className="mt-1 text-xs text-ink-3">Es el valor de la variable FACTORY_CRON_TOKEN del servidor.</p></div>
       <div><label className="label" htmlFor="name">Tu nombre</label><input id="name" name="name" required className="input" /></div>
       <div><label className="label" htmlFor="email">Correo</label><input id="email" name="email" type="email" autoComplete="username" required className="input" /></div>
       <div><label className="label" htmlFor="password">Contraseña (mín. 10 caracteres)</label><input id="password" name="password" type="password" minLength={10} autoComplete="new-password" required className="input" /></div>

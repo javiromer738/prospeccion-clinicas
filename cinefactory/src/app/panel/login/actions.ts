@@ -1,5 +1,6 @@
 "use server";
 
+import { timingSafeEqual } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
@@ -49,6 +50,11 @@ const setupSchema = z.object({
 
 /** Primer arranque: crea la cuenta de administración solo si todavía no existe ningún usuario. */
 export async function createFirstAdmin(_prev: { error?: string } | undefined, formData: FormData) {
+  // Código de instalación = FACTORY_CRON_TOKEN: impide que un desconocido cree la cuenta antes que el dueño.
+  const expected = process.env.FACTORY_CRON_TOKEN;
+  const code = String(formData.get("setupCode") ?? "");
+  if (!expected || code.length !== expected.length || !timingSafeEqual(Buffer.from(code), Buffer.from(expected)))
+    return { error: "Código de instalación incorrecto." };
   const parsed = setupSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const user = await db.$transaction(async (tx) => {
