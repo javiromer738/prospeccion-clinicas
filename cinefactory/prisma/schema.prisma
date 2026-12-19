@@ -1,0 +1,201 @@
+// Fábrica de páginas "Las mejores películas" + panel de control.
+// Base de datos: MySQL/MariaDB (incluida en el hosting de Hostinger).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  ANALYST
+}
+
+enum PageKind {
+  GENRE
+  GENRE_DECADE
+  GENRE_COUNTRY
+  DECADE
+  COUNTRY
+  THEME
+  DIRECTOR
+}
+
+enum PageStatus {
+  REVIEW // generada, esperando aprobación humana
+  PUBLISHED
+  REJECTED
+  UNPUBLISHED
+}
+
+enum TxType {
+  INCOME
+  EXPENSE
+}
+
+enum TxCategory {
+  ADSENSE
+  AFFILIATE
+  SPONSORSHIP
+  OTHER_INCOME
+  HOSTING
+  DOMAIN
+  CONTENT
+  MARKETING
+  OTHER_EXPENSE
+}
+
+enum RunTrigger {
+  MANUAL
+  CRON
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  passwordHash String
+  role         Role       @default(ANALYST)
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  lastLoginAt  DateTime?
+  sessions     Session[]
+  auditLogs    AuditLog[]
+}
+
+model Session {
+  id        String   @id @db.VarChar(64) // sha256 del token
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// Catálogo de películas reales. Solo datos factuales + textos propios (sin pósters ni textos copiados).
+model Movie {
+  id             String     @id @default(cuid())
+  slug           String     @unique
+  title          String // título en España
+  originalTitle  String
+  year           Int
+  directors      String // separados por coma
+  countries      String // códigos ISO separados por coma
+  genres         Json // ["ACTION","SCIFI"]
+  tags           Json // ["viajes-en-el-tiempo"]
+  synopsis       String     @db.Text // texto propio
+  editorialScore Int // 0-100, valoración editorial propia
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  items          PageItem[]
+
+  @@index([year])
+}
+
+model Page {
+  id              String     @id @default(cuid())
+  slug            String     @unique
+  kind            PageKind
+  criteria        Json // { genre, decade, country, tag, director }
+  title           String // <title> SEO
+  h1              String
+  metaDescription String     @db.VarChar(320)
+  intro           String     @db.Text
+  status          PageStatus @default(REVIEW)
+  qualityScore    Int        @default(0)
+  wordCount       Int        @default(0)
+  rejectReason    String?
+  publishedAt     DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  runId           String?
+  run             FactoryRun? @relation(fields: [runId], references: [id], onDelete: SetNull)
+  items           PageItem[]
+  views           PageViewDaily[]
+
+  @@index([status, publishedAt])
+}
+
+model PageItem {
+  id      String @id @default(cuid())
+  pageId  String
+  page    Page   @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  movieId String
+  movie   Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  rank    Int
+  blurb   String @db.Text
+
+  @@unique([pageId, movieId])
+  @@index([movieId])
+}
+
+/// Visitas agregadas por día (analítica propia, sin cookies ni IPs).
+model PageViewDaily {
+  id      String   @id @default(cuid())
+  date    DateTime @db.Date
+  path    String   @db.VarChar(191)
+  pageId  String?
+  page    Page?    @relation(fields: [pageId], references: [id], onDelete: SetNull)
+  source  String   @db.VarChar(20) // google, bing, social, direct, other
+  country String   @default("ZZ") @db.VarChar(2)
+  views   Int      @default(0)
+  isDemo  Boolean  @default(false)
+
+  @@unique([date, path, source, country, isDemo])
+  @@index([date])
+  @@index([pageId])
+}
+
+model Transaction {
+  id          String     @id @default(cuid())
+  type        TxType
+  category    TxCategory
+  amount      Decimal    @db.Decimal(14, 2)
+  currency    String     @default("EUR")
+  date        DateTime
+  description String     @default("")
+  isDemo      Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  createdById String?
+
+  @@index([date])
+}
+
+model FactoryRun {
+  id         String     @id @default(cuid())
+  trigger    RunTrigger
+  startedAt  DateTime   @default(now())
+  finishedAt DateTime?
+  candidates Int        @default(0)
+  created    Int        @default(0)
+  published  Int        @default(0)
+  rejected   Int        @default(0)
+  log        String     @db.Text
+  error      String?    @db.Text
+  pages      Page[]
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  details   String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

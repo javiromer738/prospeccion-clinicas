@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0c;
+  --surface: #141417;
+  --surface-2: #1b1b20;
+  --surface-3: #232329;
+  --line: #2a2a31;
+  --ink: #eeebe4;
+  --ink-2: #a19d96;
+  --ink-3: #6f6c67;
+  --gold: #d4a84b;
+  --gold-deep: #c29436;
+  --red: #c8102e;
+  /* Series de gráficas (validadas para fondo oscuro #141417) */
+  --series-1: #c29436;
+  --series-2: #338ced;
+  --series-3: #00a888;
+  --series-4: #e76624;
+  /* Estados (siempre con icono y texto) */
+  --good: #0aac23;
+  --warning: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-red: var(--red);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --color-serious: var(--serious);
+  --color-critical: var(--critical);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(200, 16, 46, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(212, 168, 75, 0.06), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+.font-display { font-family: var(--font-display), Georgia, serif; letter-spacing: 0.01em; }
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus { border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(212, 168, 75, 0.15); }
+.input::placeholder { color: var(--ink-3); }
+select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2rem; }
+.label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin-bottom: 0.35rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; border-radius: 10px; padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; transition: all 0.15s; white-space: nowrap; cursor: pointer; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-gold { background: linear-gradient(180deg, #e0b85e, #c29436); color: #17130a; box-shadow: 0 6px 20px -8px rgba(212, 168, 75, 0.6); }
+.btn-gold:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-ghost { background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); }
+.btn-ghost:hover:not(:disabled) { border-color: #3a3a43; background: var(--surface-3); }
+.btn-danger { background: rgba(220, 60, 61, 0.12); border: 1px solid rgba(220, 60, 61, 0.35); color: #ff8b8b; }
+.btn-danger:hover:not(:disabled) { background: rgba(220, 60, 61, 0.2); }
+.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.78rem; border-radius: 8px; }
+
+.table { width: 100%; font-size: 0.85rem; border-collapse: separate; border-spacing: 0; }
+.table th { text-align: left; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table td { padding: 0.7rem 0.9rem; border-bottom: 1px solid rgba(42, 42, 49, 0.6); vertical-align: middle; }
+.table tbody tr { transition: background 0.12s; }
+.table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.fade-in { animation: fadeIn 0.45s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #2a2a31; border-radius: 10px; border: 2px solid var(--bg); }
