@@ -8,6 +8,7 @@ export default defineConfig({
     seed: "tsx prisma/seed.ts",
   },
   datasource: {
-    url: env("DATABASE_URL"),
+    // Igual que en src/lib/db.ts: forzar IPv4 en Hostinger
+    url: env("DATABASE_URL").replace("@localhost:", "@127.0.0.1:"),
   },
 });
