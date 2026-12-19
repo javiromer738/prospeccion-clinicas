@@ -7,6 +7,7 @@ export const DEFAULTS = {
   legal: { owner: "", taxId: "", email: "", address: "" },
   ads: { adsenseClient: "", adsenseSlot: "" },
   alerts: { noTrafficDays: 3 },
+  tmdb: { keyEnc: "", hint: "" },
 };
 type Key = keyof typeof DEFAULTS;
 

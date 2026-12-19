@@ -45,7 +45,7 @@ export default async function SeoPage() {
             <Step done title="Sitemap automático"><a className="text-gold underline" href="/sitemap.xml" target="_blank">/sitemap.xml</a> se actualiza en cuanto se publica una página.</Step>
             <Step done title="robots.txt">Permite rastrear la web pública y bloquea el panel privado. <a className="text-gold underline" href="/robots.txt" target="_blank">Ver</a>.</Step>
             <Step done title="Títulos, descripciones y URL canónica">Cada página tiene un título y una meta descripción únicos, y una URL canónica.</Step>
-            <Step done title="Datos estructurados">Las listas usan ItemList y cada ficha usa Movie (schema.org). Nota: el carrusel de películas de Google exige imagen en cada ficha; sin pósters con licencia no aparecerá, pero la página sí se indexa con normalidad.</Step>
+            <Step done title="Datos estructurados">Las listas usan ItemList y cada ficha usa Movie (schema.org). Con portadas de TMDB configuradas (Configuración → Portadas), las listas y fichas incluyen imagen, que Google necesita para mostrar el carrusel de películas.</Step>
             <Step done title="Enlazado interno">Portada → géneros → listas → fichas → listas relacionadas. Así Google descubre las páginas nuevas.</Step>
             <Step done title="Páginas legales">Aviso legal, privacidad y cookies (necesarias para AdSense).</Step>
           </ul>

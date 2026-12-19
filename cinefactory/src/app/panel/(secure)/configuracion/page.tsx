@@ -4,17 +4,19 @@ import { db } from "@/lib/db";
 import { can, ROLE_LABEL } from "@/lib/permissions";
 import { getSetting } from "@/lib/settings";
 import { updateUser } from "./actions";
-import { DemoControls, NewUserForm, SettingsForm } from "./forms";
+import { posterStats } from "@/lib/tmdb";
+import { DemoControls, NewUserForm, SettingsForm, TmdbForm } from "./forms";
 
 export const metadata = { title: "Configuración" };
 
 export default async function SettingsPage() {
   const me = await requireUser();
-  const [site, legal, ads, alerts, users, demo, logs] = await Promise.all([
+  const [site, legal, ads, alerts, users, demo, logs, tmdb, posters] = await Promise.all([
     getSetting("site"), getSetting("legal"), getSetting("ads"), getSetting("alerts"),
     db.user.findMany({ orderBy: { createdAt: "asc" } }),
     db.pageViewDaily.count({ where: { isDemo: true } }),
     db.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 15, include: { user: { select: { name: true } } } }),
+    getSetting("tmdb"), posterStats(),
   ]);
   const editable = can(me.role, "settings:write");
 
@@ -83,6 +85,11 @@ export default async function SettingsPage() {
           <p className="mt-4 text-xs text-ink-3">Administración: todo. Editor/a: fábrica, páginas y catálogo. Analista: solo consulta.</p>
         </Card>
         <div className="space-y-5">
+          <div id="portadas">
+            <Card title="Portadas de películas (TMDB)" subtitle={`${posters.withPoster} de ${posters.total} películas con portada · ${posters.checked} revisadas`}>
+              <TmdbForm hint={tmdb.hint} disabled={!editable} />
+            </Card>
+          </div>
           <Card title="Alertas">
             <SettingsForm section="alerts" disabled={!editable} fields={[{ name: "noTrafficDays", label: "Avisar si no hay visitas durante (días)", value: String(alerts.noTrafficDays), type: "number" }]} />
           </Card>

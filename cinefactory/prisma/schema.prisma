@@ -98,6 +98,9 @@ model Movie {
   tags           Json // ["viajes-en-el-tiempo"]
   synopsis       String     @db.Text // texto propio
   editorialScore Int // 0-100, valoración editorial propia
+  tmdbId          Int?
+  posterPath      String? // ruta de la portada en TMDB (p. ej. /abc.jpg)
+  posterCheckedAt DateTime? // cuándo se buscó en TMDB (con o sin resultado)
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
   items          PageItem[]

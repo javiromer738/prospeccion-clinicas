@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { Notice } from "@/components/ui";
-import { createUser, demoData, saveSettings, type ActionState } from "./actions";
+import { createUser, demoData, removeTmdbKey, saveSettings, saveTmdbKey, type ActionState } from "./actions";
 
 function Feedback({ state }: { state: ActionState }) {
   if (state?.ok) return <Notice tone="success">{state.ok}</Notice>;
@@ -60,5 +60,31 @@ export function DemoControls({ hasDemo }: { hasDemo: boolean }) {
       </div>
       <Feedback state={state} />
     </form>
+  );
+}
+
+export function TmdbForm({ hint, disabled }: { hint: string; disabled?: boolean }) {
+  const [state, action, pending] = useActionState(saveTmdbKey, undefined);
+  const [rmState, rmAction, rmPending] = useActionState(removeTmdbKey, undefined);
+  return (
+    <div className="space-y-3">
+      {hint && <p className="rounded-lg border border-good/30 bg-good/[0.07] px-3 py-2 text-xs text-[#8fe39b]">Clave configurada (termina en …{hint}).</p>}
+      <form action={action} className="space-y-3">
+        <fieldset disabled={disabled || pending} className="space-y-3">
+          <div>
+            <label className="label" htmlFor="tmdbKey">{hint ? "Cambiar clave" : "Clave de la API de TMDB"}</label>
+            <input id="tmdbKey" name="tmdbKey" type="password" autoComplete="off" required placeholder="Clave de la API o token de acceso de lectura" className="input" />
+            <p className="mt-1 text-xs text-ink-3">themoviedb.org → tu perfil → Ajustes → API. Se guarda cifrada y nunca se muestra.</p>
+          </div>
+          <button className="btn btn-gold w-full">{pending ? "Comprobando con TMDB…" : "Comprobar y guardar"}</button>
+        </fieldset>
+      </form>
+      {hint && !disabled && (
+        <form action={rmAction}>
+          <button disabled={rmPending} className="btn btn-ghost btn-sm w-full" onClick={(e) => { if (!confirm("¿Quitar la clave de TMDB?")) e.preventDefault(); }}>Quitar clave</button>
+        </form>
+      )}
+      <Feedback state={state ?? rmState} />
+    </div>
   );
 }

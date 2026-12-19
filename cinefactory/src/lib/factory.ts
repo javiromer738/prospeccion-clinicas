@@ -7,6 +7,7 @@ import { slugify } from "./format";
 import { COUNTRIES, decadeLabel, GENRE_PAIR_NAMES, GENRE_SHORT, GENRES, genreNounForCountry, THEMES } from "./labels";
 import { getSetting } from "./settings";
 import { pingIndexNow, siteUrl } from "./site";
+import { posterStep, TmdbAuthError } from "./tmdb";
 
 export type Candidate = {
   slug: string; kind: PageKind; criteria: Record<string, string | number>; topic: string; topicShort: string; angle: string;
@@ -285,6 +286,16 @@ export async function factoryTick(trigger: RunTrigger, manual = false) {
       done.push(`En cola ${h1}`);
     }
     await db.factoryRun.update({ where: { id: run.id }, data: { created: room, finishedAt: new Date(), log: done.join("\n") } });
+  }
+  // Portadas: unas pocas películas por paso (TMDB), si hay clave configurada
+  try {
+    const p = await posterStep(5);
+    if (!p.skipped && p.found + p.missing > 0) done.push(`Portadas: ${p.found} encontradas, ${p.missing} sin portada`);
+  } catch (e) {
+    const msg = e instanceof TmdbAuthError ? e.message : `Error buscando portadas: ${e instanceof Error ? e.message : e}`;
+    const last = await db.factoryEvent.findFirst({ where: { status: "CATALOG" }, orderBy: { createdAt: "desc" } });
+    if (last?.title !== msg) await logEvent(null, msg, "CATALOG"); // no repetir el mismo aviso cada minuto
+    done.push(msg);
   }
   return { done, state: fresh };
 }

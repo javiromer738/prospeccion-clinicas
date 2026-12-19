@@ -7,7 +7,9 @@ import { assertPermission } from "@/lib/auth";
 import { audit } from "@/lib/audit";
 import { db } from "@/lib/db";
 import { clearDemoData, loadDemoData } from "@/lib/demo";
+import { encrypt } from "@/lib/secret";
 import { getSetting, setSetting } from "@/lib/settings";
+import { testTmdbKey, TmdbAuthError } from "@/lib/tmdb";
 
 export type ActionState = { ok?: string; error?: string } | undefined;
 
@@ -93,4 +95,28 @@ export async function demoData(_: ActionState, fd: FormData): Promise<ActionStat
   await audit(user.id, "demo.clear", "demo");
   revalidatePath("/", "layout");
   return { ok: `Borrados ${r.views} registros de visitas y ${r.transactions} movimientos DEMO. Ya solo ves datos reales.` };
+}
+
+export async function saveTmdbKey(_: ActionState, fd: FormData): Promise<ActionState> {
+  const user = await assertPermission("settings:write");
+  const key = String(fd.get("tmdbKey") ?? "").trim();
+  if (key.length < 20 || key.length > 600 || /\s/.test(key)) return { error: "Eso no parece una clave de TMDB. Copia la «Clave de la API» o el «Token de acceso de lectura» completos." };
+  try {
+    await testTmdbKey(key);
+  } catch (e) {
+    if (e instanceof TmdbAuthError) return { error: e.message };
+    return { error: "No se pudo conectar con TMDB ahora mismo. Inténtalo de nuevo en unos minutos." };
+  }
+  await setSetting("tmdb", { keyEnc: encrypt(key), hint: key.slice(-4) });
+  await audit(user.id, "settings.tmdb", "setting", "tmdb", "clave guardada");
+  revalidatePath("/", "layout");
+  return { ok: "Clave válida y guardada. La fábrica irá añadiendo portadas en cada paso (unas 5 por minuto)." };
+}
+
+export async function removeTmdbKey(): Promise<ActionState> {
+  const user = await assertPermission("settings:write");
+  await setSetting("tmdb", { keyEnc: "", hint: "" });
+  await audit(user.id, "settings.tmdb", "setting", "tmdb", "clave eliminada");
+  revalidatePath("/", "layout");
+  return { ok: "Clave eliminada. Las portadas ya encontradas se siguen mostrando; no se buscarán más." };
 }

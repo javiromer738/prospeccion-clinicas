@@ -46,7 +46,7 @@ export default async function ListPage({ params }: { params: Promise<{ slug: str
       "@type": "ItemList",
       name: page.h1,
       numberOfItems: page.items.length,
-      itemListElement: page.items.map((it) => ({ "@type": "ListItem", position: it.rank, url: `${url}/pelicula/${it.movie.slug}`, name: it.movie.title })),
+      itemListElement: page.items.map((it) => ({ "@type": "ListItem", position: it.rank, url: `${url}/pelicula/${it.movie.slug}`, name: it.movie.title, ...(it.movie.posterPath ? { image: `https://image.tmdb.org/t/p/w500${it.movie.posterPath}` } : {}) })),
     },
     {
       "@context": "https://schema.org",
@@ -74,7 +74,7 @@ export default async function ListPage({ params }: { params: Promise<{ slug: str
         {page.items.map((it, idx) => (
           <li key={it.id} id={it.movie.slug}>
             <article className="flex gap-4 rounded-2xl border border-white/5 bg-surface p-4 sm:gap-6 sm:p-5">
-              <Poster title={it.movie.title} year={it.movie.year} rank={it.rank} />
+              <Poster title={it.movie.title} year={it.movie.year} rank={it.rank} posterPath={it.movie.posterPath} />
               <div className="min-w-0">
                 <h2 className="font-display text-xl font-semibold leading-snug sm:text-2xl">
                   <span className="text-gold">{it.rank}.</span>{" "}

@@ -17,7 +17,7 @@ export async function generateMetadata() {
 }
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [site, ads] = await Promise.all([getSetting("site"), getSetting("ads")]);
+  const [site, ads, tmdb] = await Promise.all([getSetting("site"), getSetting("ads"), getSetting("tmdb")]);
   return (
     <div className="flex min-h-dvh flex-col">
       {ads.adsenseClient && (
@@ -58,7 +58,12 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <Link href="/cookies" className="block text-ink-2 hover:text-gold">Política de cookies</Link>
           </div>
         </div>
-        <p className="pb-8 text-center text-xs text-ink-3">© {new Date().getFullYear()} {site.name}. Los títulos de las películas pertenecen a sus respectivos titulares.</p>
+        <p className="pb-2 text-center text-xs text-ink-3">© {new Date().getFullYear()} {site.name}. Los títulos y portadas de las películas pertenecen a sus respectivos titulares.</p>
+        {tmdb.keyEnc && (
+          <p className="pb-8 text-center text-xs text-ink-3">
+            Portadas e identificación de películas: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener" className="underline hover:text-gold">TMDB</a>. Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB.
+          </p>
+        )}
       </footer>
       <Track />
     </div>

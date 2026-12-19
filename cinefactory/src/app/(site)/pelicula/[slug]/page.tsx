@@ -20,7 +20,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = await getMovie((await params).slug);
   if (!m) return {};
   const description = `${m.title} (${m.year}), dirigida por ${m.directors}. ${m.synopsis}`.slice(0, 300);
-  return { title: `${m.title} (${m.year}): sinopsis y por qué verla`, description, alternates: { canonical: `/pelicula/${m.slug}` } };
+  return {
+    title: `${m.title} (${m.year}): sinopsis y por qué verla`, description, alternates: { canonical: `/pelicula/${m.slug}` },
+    ...(m.posterPath ? { openGraph: { images: [`https://image.tmdb.org/t/p/w500${m.posterPath}`] } } : {}),
+  };
 }
 
 export default async function MoviePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -38,13 +41,14 @@ export default async function MoviePage({ params }: { params: Promise<{ slug: st
     countryOfOrigin: m.countries.split(",").map((c) => ({ "@type": "Country", name: countryName(c.trim()) })),
     genre: genres.map((g) => g.label),
     description: m.synopsis,
+    ...(m.posterPath ? { image: `https://image.tmdb.org/t/p/w500${m.posterPath}` } : {}),
   };
   return (
     <main className="mx-auto max-w-4xl px-4 pt-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav aria-label="Migas de pan" className="text-xs text-ink-3"><Link href="/" className="hover:text-gold">Inicio</Link> <span aria-hidden>›</span> <span>{m.title}</span></nav>
       <div className="mt-6 flex flex-col gap-8 sm:flex-row">
-        <Poster title={m.title} year={m.year} size="lg" />
+        <Poster title={m.title} year={m.year} size="lg" posterPath={m.posterPath} />
         <div>
           <h1 className="font-display text-4xl font-semibold leading-tight">{m.title}</h1>
           {m.originalTitle !== m.title && <p className="mt-1 italic text-ink-3">{m.originalTitle}</p>}
