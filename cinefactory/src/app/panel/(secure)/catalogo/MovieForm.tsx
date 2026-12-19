@@ -23,7 +23,7 @@ export function MovieForm() {
         <legend className="label">Géneros</legend>
         <div className="grid grid-cols-2 gap-1.5">
           {GENRES.map((g) => (
-            <label key={g.key} className="flex items-center gap-2 text-xs text-ink-2"><input type="checkbox" name="genres" value={g.key} className="accent-[#c29436]" />{g.label}</label>
+            <label key={g.key} className="flex items-center gap-2 text-xs text-ink-2"><input type="checkbox" name="genres" value={g.key} className="accent-[#e76624]" />{g.label}</label>
           ))}
         </div>
       </fieldset>

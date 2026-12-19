@@ -11,7 +11,7 @@ export default async function LoginPage() {
   if (await getCurrentUser()) redirect("/panel");
   const [site, users] = await Promise.all([getSetting("site"), db.user.count()]);
   return (
-    <main className="relative grid min-h-dvh place-items-center overflow-hidden px-4">
+    <main className="panel-theme relative grid min-h-dvh place-items-center overflow-hidden px-4">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_0%,rgba(200,16,46,0.18),transparent_70%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
       <div className="fade-in relative w-full max-w-sm">

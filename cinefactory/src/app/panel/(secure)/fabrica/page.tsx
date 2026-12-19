@@ -1,94 +1,42 @@
-import { Card, Empty, Kpi, Notice, PageHeader } from "@/components/ui";
+import { Card, Notice } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
-import { db } from "@/lib/db";
-import { getFactoryState, titleFor } from "@/lib/factory";
-import { PAGE_KIND_LABEL } from "@/lib/labels";
+import { getLiveFactory } from "@/lib/factory";
 import { can } from "@/lib/permissions";
+import { getSetting } from "@/lib/settings";
 import { siteUrl } from "@/lib/site";
-import { FactorySettingsForm, RunButton } from "./FactoryControls";
+import { FactorySettingsForm } from "./FactoryControls";
+import { LiveFactory } from "./LiveFactory";
 
 export const metadata = { title: "Fábrica" };
 
 export default async function FactoryPage() {
   const user = await requireUser();
-  const [state, runs] = await Promise.all([getFactoryState(), db.factoryRun.findMany({ orderBy: { startedAt: "desc" }, take: 12 })]);
-  const canRun = can(user.role, "factory:run");
-  const blockReason = !canRun ? "Tu rol no puede ejecutar la fábrica." : state.pending.length === 0 ? "No quedan páginas posibles: amplía el catálogo." : state.remainingToday === 0 ? `Cupo de hoy completado (${state.cfg.pagesPerDay}). Puedes subirlo en la configuración.` : undefined;
-  const cronUrl = `${siteUrl()}/api/factory/run?token=TU_FACTORY_CRON_TOKEN`;
+  const [live, cfg] = await Promise.all([getLiveFactory(), getSetting("factory")]);
 
   return (
     <>
-      <PageHeader eyebrow="Producción" title="Fábrica de páginas" subtitle="Combina el catálogo de películas para crear listas nuevas, comprueba su calidad, descarta duplicados y publica a ritmo controlado." />
+      <LiveFactory initial={live} canRun={can(user.role, "factory:run")} />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Kpi accent label="Estado" value={state.cfg.enabled ? "Activa" : "En pausa"} hint={state.cfg.autoPublish ? "Publica automáticamente" : "Requiere revisión humana"} />
-        <Kpi label="Hoy" value={`${state.createdToday} / ${state.cfg.pagesPerDay}`} hint="páginas creadas / cupo diario" />
-        <Kpi label="Páginas posibles pendientes" value={String(state.pending.length)} hint={`de ${state.totalCandidates} combinaciones con el catálogo actual`} />
-        <Kpi label="Días de producción restantes" value={String(Math.ceil(state.pending.length / Math.max(1, state.cfg.pagesPerDay)))} hint="al ritmo actual" />
-      </div>
-
-      <div className="mt-5 grid gap-5 xl:grid-cols-3">
-        <div className="space-y-5">
-          <Card title="Ejecutar">
-            <RunButton disabled={!!blockReason} reason={blockReason} />
-          </Card>
-          <Card title="Configuración" subtitle="Ritmo y filtros de calidad">
-            <FactorySettingsForm cfg={state.cfg} canEdit={can(user.role, "settings:write")} />
-          </Card>
-          <Card title="Ejecución automática diaria">
-            <p className="text-sm text-ink-2">Para que la fábrica trabaje sola, crea una tarea programada (cron) en Hostinger que llame una vez al día a:</p>
-            <code className="mt-2 block break-all rounded-lg border border-line bg-surface-2 p-2 text-[11px] text-gold">{cronUrl}</code>
-            <p className="mt-2 text-xs text-ink-3">Sustituye el token por el valor de la variable FACTORY_CRON_TOKEN. Sin token válido la URL no hace nada.</p>
-          </Card>
-        </div>
-
-        <Card className="xl:col-span-2" title="Próximas páginas en la cola" subtitle={`Las ${Math.min(25, state.pending.length)} siguientes por prioridad (primero géneros y temas, luego combinaciones)`}>
-          {state.pending.length ? (
-            <div className="-mx-5 overflow-x-auto">
-              <table className="table">
-                <thead><tr><th>Título previsto</th><th>Tipo</th><th className="num">Películas</th><th>URL</th></tr></thead>
-                <tbody>
-                  {state.pending.slice(0, 25).map((c) => (
-                    <tr key={c.slug}>
-                      <td className="font-medium">{titleFor(c)}</td>
-                      <td className="text-ink-2">{PAGE_KIND_LABEL[c.kind]}</td>
-                      <td className="num">{c.movies.length}</td>
-                      <td className="max-w-[220px] truncate font-mono text-xs text-ink-3">/{c.slug}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <Empty title="La cola está vacía">Añade películas al catálogo: cada película nueva abre combinaciones nuevas.</Empty>
-          )}
+      <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <Card title="Reglas de la fábrica" subtitle="Ritmo y filtros de calidad">
+          <FactorySettingsForm cfg={cfg} canEdit={can(user.role, "settings:write")} />
+        </Card>
+        <Card title="Cómo trabaja" className="lg:col-span-2">
+          <ol className="space-y-2.5 text-sm text-ink-2">
+            <li><strong className="text-ink">1 · En cola.</strong> Elige la siguiente lista posible del catálogo. Da prioridad a los géneros cuyas listas más visitas han traído en los últimos 30 días.</li>
+            <li><strong className="text-ink">2 · Construyendo.</strong> Redacta la introducción y la ficha de cada película con los datos del catálogo.</li>
+            <li><strong className="text-ink">3 · Comprobando.</strong> Puntúa la calidad (tamaño de la lista, extensión de los textos). Si no llega al mínimo, la descarta.</li>
+            <li><strong className="text-ink">4 · Revisando.</strong> Compara con las páginas existentes. Si comparte demasiadas películas con otra, la descarta para no duplicar contenido.</li>
+            <li><strong className="text-ink">5 · Publicada.</strong> Entra en la web y en el sitemap, y avisa a Bing por IndexNow. Si desactivas la publicación automática, espera tu aprobación.</li>
+          </ol>
+          <p className="mt-4 text-xs text-ink-3">
+            Una tarea programada de Hostinger llama cada minuto a <code className="text-[#f6874f]">{siteUrl()}/api/factory/run</code> con el token secreto, y cada llamada hace avanzar un paso a cada página en curso. Con el ritmo «repartido», el cupo diario se distribuye a lo largo de las 24 horas.
+          </p>
         </Card>
       </div>
-
-      <Card className="mt-5" title="Historial de ejecuciones">
-        {runs.length ? (
-          <div className="space-y-2">
-            {runs.map((r) => (
-              <details key={r.id} className="rounded-lg border border-line bg-surface-2 px-4 py-3">
-                <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                  <span className="font-medium">{new Date(r.startedAt).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" })}</span>
-                  <span className="text-xs text-ink-3">{r.trigger === "CRON" ? "Automática" : "Manual"}</span>
-                  <span className="text-xs text-[#4fd463]">{r.published} publicadas</span>
-                  <span className="text-xs text-gold">{r.created - r.published} en revisión</span>
-                  <span className="text-xs text-ink-3">{r.rejected} descartadas</span>
-                  {r.error && <span className="text-xs text-critical">Error</span>}
-                </summary>
-                <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap text-xs leading-relaxed text-ink-2">{r.error ? `ERROR: ${r.error}\n\n` : ""}{r.log || "(sin detalles)"}</pre>
-              </details>
-            ))}
-          </div>
-        ) : (
-          <Empty title="Aún no hay ejecuciones" />
-        )}
-      </Card>
       <div className="mt-5">
         <Notice tone="info">
-          <strong>Por qué hay un cupo diario:</strong> Google penaliza los sitios que publican cientos de páginas generadas en serie de golpe («contenido masivo»). Publicar un número moderado de páginas útiles cada día es lo que permite que la web crezca en Google sin riesgo.
+          <strong>Por qué no son miles al día:</strong> cada página nace de una combinación real del catálogo ({live.kpis.pending} posibles ahora mismo) y Google penaliza el contenido masivo. Para producir más, hay que ampliar el catálogo de películas.
         </Notice>
       </div>
     </>

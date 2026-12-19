@@ -4,7 +4,7 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Legend, ResponsiveContai
 
 const GRID = "#26262c";
 const AXIS = { fill: "#8d8a84", fontSize: 11 };
-const S1 = "#c29436"; // serie 1 (dorado)
+const S1 = "#e76624"; // serie 1 (naranja, validado sobre fondo oscuro)
 const S2 = "#338ced"; // serie 2 (azul)
 
 const nf = new Intl.NumberFormat("es-ES", { notation: "compact", maximumFractionDigits: 1 });
@@ -103,7 +103,7 @@ export function HBars({ rows, format = "num" }: { rows: { label: string; value: 
             <span className="shrink-0 font-semibold tabular-nums">{f(r.value)}{r.hint && <span className="ml-1.5 font-normal text-ink-3">{r.hint}</span>}</span>
           </div>
           <div className="h-1.5 rounded-full bg-surface-3">
-            <div className="h-full rounded-full bg-[#c29436] transition-all duration-500" style={{ width: `${(r.value / max) * 100}%` }} />
+            <div className="h-full rounded-full bg-[#e76624] transition-all duration-500" style={{ width: `${(r.value / max) * 100}%` }} />
           </div>
         </li>
       ))}

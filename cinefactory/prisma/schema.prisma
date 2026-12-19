@@ -27,6 +27,10 @@ enum PageKind {
 }
 
 enum PageStatus {
+  QUEUED // en cola, esperando turno
+  BUILDING // redactando la página
+  CHECKING // comprobando calidad
+  REVIEWING // revisando duplicados antes de publicar
   REVIEW // generada, esperando aprobación humana
   PUBLISHED
   REJECTED
@@ -111,6 +115,7 @@ model Page {
   qualityScore    Int        @default(0)
   wordCount       Int        @default(0)
   rejectReason    String?
+  stageAt         DateTime   @default(now()) // cuándo entró en su fase actual
   publishedAt     DateTime?
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
@@ -118,8 +123,22 @@ model Page {
   run             FactoryRun? @relation(fields: [runId], references: [id], onDelete: SetNull)
   items           PageItem[]
   views           PageViewDaily[]
+  events          FactoryEvent[]
 
   @@index([status, publishedAt])
+}
+
+/// Actividad de la fábrica en directo: cada paso real que da una página.
+model FactoryEvent {
+  id        String   @id @default(cuid())
+  pageId    String?
+  page      Page?    @relation(fields: [pageId], references: [id], onDelete: SetNull)
+  title     String
+  status    String   @db.VarChar(20) // QUEUED, BUILDING, CHECKING, REVIEWING, PUBLISHED, REVIEW, REJECTED
+  message   String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model PageItem {

@@ -103,3 +103,24 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: #2a2a31; border-radius: 10px; border: 2px solid var(--bg); }
+
+/* ── Tema del panel: negro con acento naranja ── */
+.panel-theme {
+  --gold: #f47a3c;
+  --gold-deep: #e76624;
+  --bg: #0b0a0a;
+  --surface: #121111;
+  --surface-2: #181716;
+  --surface-3: #201e1d;
+  --line: #262322;
+  background: radial-gradient(1400px 700px at 50% -20%, rgba(231, 102, 36, 0.16), transparent 60%), #0b0a0a;
+}
+.panel-theme .btn-gold { background: linear-gradient(180deg, #f6874f, #e76624); color: #1a0d05; box-shadow: 0 6px 20px -8px rgba(231, 102, 36, 0.7); }
+.panel-theme .card { background: #121111; border-color: #262322; }
+
+@keyframes factory-progress { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+.factory-progress { position: absolute; inset-inline: 0; bottom: 0; height: 2px; overflow: hidden; border-radius: 0 0 10px 10px; }
+.factory-progress::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; background: linear-gradient(90deg, transparent, #f47a3c, transparent); animation: factory-progress 1.6s ease-in-out infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.pulse-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .factory-progress::after, .pulse-dot { animation: none; } }

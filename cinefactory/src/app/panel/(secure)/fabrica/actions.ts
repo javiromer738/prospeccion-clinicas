@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { assertPermission } from "@/lib/auth";
 import { audit } from "@/lib/audit";
-import { runFactory } from "@/lib/factory";
+import { factoryTick } from "@/lib/factory";
 import { DEFAULTS, getSetting, setSetting } from "@/lib/settings";
 
 export type ActionState = { ok?: string; error?: string } | undefined;
@@ -12,10 +12,10 @@ export type ActionState = { ok?: string; error?: string } | undefined;
 export async function runNow(): Promise<ActionState> {
   const user = await assertPermission("factory:run");
   try {
-    const run = await runFactory("MANUAL");
-    await audit(user.id, "factory.run", "factoryRun", run.id, `${run.published} publicadas`);
+    const { done } = await factoryTick("MANUAL", true);
+    await audit(user.id, "factory.step", "factory", undefined, done.join(" | ").slice(0, 500));
     revalidatePath("/", "layout");
-    return { ok: `Ejecución terminada: ${run.published} publicadas, ${run.created - run.published} en revisión, ${run.rejected} descartadas.` };
+    return { ok: done.length ? done.join(" · ") : "No había nada que hacer: cola vacía y cupo de hoy completado." };
   } catch (e) {
     return { error: e instanceof Error ? e.message : "Error desconocido" };
   }
@@ -27,6 +27,7 @@ const schema = z.object({
   maxItems: z.coerce.number().int().min(5).max(30),
   minQuality: z.coerce.number().int().min(0).max(100),
   maxOverlap: z.coerce.number().min(0.3).max(1),
+  pace: z.enum(["spread", "asap"]),
 });
 
 export async function saveFactorySettings(_: ActionState, fd: FormData): Promise<ActionState> {

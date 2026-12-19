@@ -9,7 +9,7 @@ import { logout } from "@/app/panel/login/actions";
 
 const ICONS = { Clapperboard, Eye, Factory, Files, LayoutDashboard, Search, Settings, Wallet };
 
-export function Sidebar({ user, company }: { user: { name: string; email: string; roleLabel: string }; company: { name: string; tagline: string } }) {
+export function Sidebar({ user, company, factoryWorking = false }: { user: { name: string; email: string; roleLabel: string }; company: { name: string; tagline: string }; factoryWorking?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -47,6 +47,7 @@ export function Sidebar({ user, company }: { user: { name: string; email: string
                       {active && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-gold" />}
                       <Icon size={17} strokeWidth={1.75} className={active ? "text-gold" : "text-ink-3 group-hover:text-ink-2"} />
                       <span className="flex-1 truncate">{it.label}</span>
+                      {it.href === "/panel/fabrica" && factoryWorking && <span title="La fábrica está trabajando" className="pulse-dot h-1.5 w-1.5 rounded-full bg-good" />}
                     </Link>
                   </li>
                 );
@@ -87,11 +88,11 @@ export function Sidebar({ user, company }: { user: { name: string; email: string
           <Menu size={20} />
         </button>
       </header>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-line bg-[#0d0d10]/95 backdrop-blur lg:block">{nav}</aside>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-line bg-[#0d0c0b]/95 backdrop-blur lg:block">{nav}</aside>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 border-r border-line bg-[#0d0d10]">
+          <aside className="absolute inset-y-0 left-0 w-72 border-r border-line bg-[#0d0c0b]">
             <button onClick={() => setOpen(false)} aria-label="Cerrar menú" className="absolute right-3 top-5 rounded-md p-2 text-ink-2 hover:bg-white/5">
               <X size={18} />
             </button>

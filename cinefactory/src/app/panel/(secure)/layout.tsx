@@ -9,14 +9,15 @@ export const metadata = { title: { default: "Panel", template: "%s · Panel" }, 
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
-  const [site, demoViews, demoTx] = await Promise.all([
+  const [site, demoViews, demoTx, inFlight] = await Promise.all([
     getSetting("site"),
     db.pageViewDaily.count({ where: { isDemo: true } }),
     db.transaction.count({ where: { isDemo: true } }),
+    db.page.count({ where: { status: { in: ["QUEUED", "BUILDING", "CHECKING", "REVIEWING"] } } }),
   ]);
   return (
-    <div className="min-h-dvh">
-      <Sidebar user={{ name: user.name, email: user.email, roleLabel: ROLE_LABEL[user.role] }} company={{ name: site.name, tagline: "Panel de la fábrica" }} />
+    <div className="panel-theme min-h-dvh">
+      <Sidebar user={{ name: user.name, email: user.email, roleLabel: ROLE_LABEL[user.role] }} company={{ name: site.name, tagline: "Panel de la fábrica" }} factoryWorking={inFlight > 0} />
       <div className="lg:pl-64">
         {demoViews + demoTx > 0 && (
           <div className="border-b border-[#7c5cff]/25 bg-[#7c5cff]/[0.08] px-4 py-2 text-center text-xs text-[#c9bcff] md:px-8">

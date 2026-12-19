@@ -109,7 +109,8 @@ export const INCOME_CATEGORIES = ["ADSENSE", "AFFILIATE", "SPONSORSHIP", "OTHER_
 export const EXPENSE_CATEGORIES = ["HOSTING", "DOMAIN", "CONTENT", "MARKETING", "OTHER_EXPENSE"] as const;
 
 export const PAGE_STATUS_LABEL: Record<string, string> = {
-  REVIEW: "En revisión", PUBLISHED: "Publicada", REJECTED: "Rechazada", UNPUBLISHED: "Despublicada",
+  QUEUED: "En cola", BUILDING: "Construyendo", CHECKING: "Comprobando", REVIEWING: "Revisando",
+  REVIEW: "Pendiente de tu aprobación", PUBLISHED: "Publicada", REJECTED: "Rechazada", UNPUBLISHED: "Despublicada",
 };
 export const PAGE_KIND_LABEL: Record<string, string> = {
   GENRE: "Género", GENRE_DECADE: "Género × década", GENRE_COUNTRY: "Género × país", DECADE: "Década",

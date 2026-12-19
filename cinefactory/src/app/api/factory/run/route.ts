@@ -1,8 +1,9 @@
 import { timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import { runFactory } from "@/lib/factory";
+import { factoryTick } from "@/lib/factory";
 
-// Endpoint para la tarea programada (cron) de Hostinger: GET /api/factory/run?token=FACTORY_CRON_TOKEN
+// Endpoint para la tarea programada (cron) de Hostinger, cada minuto: avanza la fábrica un paso.
+// GET /api/factory/run con cabecera Authorization: Bearer FACTORY_CRON_TOKEN (o ?token=)
 export const dynamic = "force-dynamic";
 
 function validToken(given: string | null) {
@@ -18,9 +19,9 @@ export async function GET(req: Request) {
   const token = url.searchParams.get("token") ?? req.headers.get("authorization")?.replace(/^Bearer /, "") ?? null;
   if (!validToken(token)) return Response.json({ error: "No autorizado" }, { status: 401 });
   try {
-    const run = await runFactory("CRON");
-    revalidatePath("/", "layout");
-    return Response.json({ ok: true, created: run.created, published: run.published, rejected: run.rejected, log: run.log });
+    const { done } = await factoryTick("CRON");
+    if (done.some((d) => d.startsWith("✔"))) revalidatePath("/", "layout");
+    return Response.json({ ok: true, done });
   } catch (e) {
     return Response.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 500 });
   }
