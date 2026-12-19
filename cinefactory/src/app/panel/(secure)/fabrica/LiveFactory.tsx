@@ -2,14 +2,15 @@
 
 import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
-import { BarChart3, CheckCircle2, Clock, Factory, FileText, Hammer, Play, Rocket, Search, ShieldCheck, Timer, Trophy } from "lucide-react";
+import { BarChart3, CheckCircle2, Clock, Eye, Factory, FileText, Hammer, Play, Rocket, Search, ShieldCheck, Timer, Trophy } from "lucide-react";
 import { runNow } from "./actions";
 
-type Card = { id: string; title: string; subtitle: string; status: string; since: string; slug?: string };
+type Card = { id: string; title: string; subtitle: string; status: string; since: string; slug?: string; views: number };
 type Live = {
   status: "working" | "waiting" | "quota" | "paused" | "exhausted";
   nextSlot: string | null;
-  kpis: { publishedToday: number; totalPublished: number; recordHour: number; pending: number; quota: number; createdToday: number };
+  kpis: { publishedToday: number; totalPublished: number; recordHour: number; pending: number; quota: number; createdToday: number; viewsToday: number; views30: number };
+  topToday: { title: string; slug: string; views: number }[];
   columns: { QUEUED: Card[]; BUILDING: Card[]; CHECKING: Card[]; REVIEWING: Card[]; DONE: Card[] };
   events: { id: string; title: string; status: string; message: string; at: string }[];
   boostedGenres: string[];
@@ -64,7 +65,10 @@ function FactoryCard({ c, col }: { c: Card; col: (typeof COLUMNS)[number] }) {
         {pending ? (
           <Link href="/panel/paginas?estado=REVIEW" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-warning hover:underline"><Clock size={13} /> Pendiente de tu aprobación</Link>
         ) : (
-          <a href={`/${c.slug}`} target="_blank" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[#4fd463] hover:underline"><CheckCircle2 size={13} /> En la web</a>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <a href={`/${c.slug}`} target="_blank" className="flex items-center gap-1.5 text-xs font-semibold text-[#4fd463] hover:underline"><CheckCircle2 size={13} /> En la web</a>
+            <span className="flex items-center gap-1 text-xs text-ink-2" title="Visitas totales de esta página"><Eye size={12} /> {nf.format(c.views)}</span>
+          </div>
         )}
       </div>
     );
@@ -134,19 +138,24 @@ export function LiveFactory({ initial, canRun }: { initial: Live; canRun: boolea
       {state?.ok && <p className="mb-4 rounded-lg border border-line bg-surface px-4 py-2.5 text-xs text-ink-2">{state.ok}</p>}
       {state?.error && <p className="mb-4 rounded-lg border border-critical/40 bg-critical/10 px-4 py-2.5 text-xs text-[#ff9b9b]">{state.error}</p>}
 
-      <div className="grid overflow-hidden rounded-2xl border border-line bg-surface md:grid-cols-3">
-        <div className="border-b border-line p-5 md:border-b-0 md:border-r">
+      <div className="grid overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-2 lg:grid-cols-4">
+        <div className="border-b border-line p-5 lg:border-b-0 lg:border-r">
           <p className="flex items-center gap-2 text-sm text-ink-2"><Rocket size={15} /> Publicadas hoy</p>
           <p className="mt-2 text-4xl font-semibold tabular-nums text-[#f47a3c]">{nf.format(k.publishedToday)}</p>
           <p className="mt-1.5 text-xs text-ink-3">{k.createdToday} de {k.quota} del cupo diario</p>
         </div>
-        <div className="border-b border-line p-5 md:border-b-0 md:border-r">
+        <div className="border-b border-line p-5 lg:border-b-0 lg:border-r">
           <p className="flex items-center gap-2 text-sm text-ink-2"><FileText size={15} /> Páginas en la web</p>
           <p className="mt-2 flex items-baseline gap-2 text-4xl font-semibold tabular-nums">
             {nf.format(k.totalPublished)}
             {k.publishedToday > 0 && <span className="rounded-md bg-good/15 px-1.5 py-0.5 text-xs font-semibold text-[#4fd463]">▲ +{k.publishedToday}</span>}
           </p>
           <p className="mt-1.5 text-xs text-ink-3">todas en el sitemap para Google</p>
+        </div>
+        <div className="border-b border-line p-5 lg:border-b-0 lg:border-r">
+          <p className="flex items-center gap-2 text-sm text-ink-2"><Eye size={15} /> Visitas hoy</p>
+          <p className="mt-2 text-4xl font-semibold tabular-nums text-[#f47a3c]">{nf.format(k.viewsToday)}</p>
+          <p className="mt-1.5 text-xs text-ink-3">{nf.format(k.views30)} en los últimos 30 días · <Link href="/panel/visitas" className="underline hover:text-ink">detalle</Link></p>
         </div>
         <div className="p-5">
           <p className="flex items-center gap-2 text-sm text-ink-2"><Trophy size={15} /> Récord en una hora</p>
@@ -189,6 +198,20 @@ export function LiveFactory({ initial, canRun }: { initial: Live; canRun: boolea
           })}
         </div>
       </section>
+
+      {data.topToday.length > 0 && (
+        <section className="mt-8">
+          <h2 className="mb-3 flex items-center gap-2 font-semibold"><Eye size={17} className="text-[#f47a3c]" /> Las más vistas hoy</h2>
+          <ul className="grid gap-2 md:grid-cols-5">
+            {data.topToday.map((t) => (
+              <li key={t.slug}><a href={`/${t.slug}`} target="_blank" className="block h-full rounded-xl border border-line bg-surface p-3 hover:border-[#e76624]/40">
+                <p className="text-2xl font-semibold tabular-nums">{nf.format(t.views)}</p>
+                <p className="mt-1 line-clamp-2 text-xs text-ink-2">{t.title}</p>
+              </a></li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-8">
         <h2 className="mb-3 flex items-center gap-2 font-semibold"><ShieldCheck size={17} className="text-[#f47a3c]" /> Actividad</h2>

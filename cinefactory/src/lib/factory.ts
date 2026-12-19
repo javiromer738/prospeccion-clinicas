@@ -242,24 +242,35 @@ export async function factoryTick(trigger: RunTrigger, manual = false) {
 export async function getLiveFactory() {
   const state = await getFactoryState();
   const today = startOfTodayUTC();
-  const [columns, publishedToday, totalPublished, publishedDates, events, review] = await Promise.all([
+  const d30 = new Date(today.getTime() - 29 * 86_400_000);
+  const [columns, publishedToday, totalPublished, publishedDates, events, review, viewsToday, views30, topToday] = await Promise.all([
     db.page.findMany({ where: { status: { in: [...IN_FLIGHT] } }, orderBy: { stageAt: "asc" }, select: { id: true, h1: true, kind: true, criteria: true, status: true, stageAt: true } }),
     db.page.count({ where: { status: "PUBLISHED", publishedAt: { gte: today } } }),
     db.page.count({ where: { status: "PUBLISHED" } }),
     db.page.findMany({ where: { publishedAt: { not: null } }, select: { publishedAt: true } }),
     db.factoryEvent.findMany({ orderBy: { createdAt: "desc" }, take: 12 }),
     db.page.findMany({ where: { status: { in: ["PUBLISHED", "REVIEW"] } }, orderBy: { stageAt: "desc" }, take: 3, select: { id: true, h1: true, kind: true, criteria: true, status: true, stageAt: true, slug: true } }),
+    db.pageViewDaily.aggregate({ _sum: { views: true }, where: { date: { gte: today } } }),
+    db.pageViewDaily.aggregate({ _sum: { views: true }, where: { date: { gte: d30 } } }),
+    db.pageViewDaily.groupBy({ by: ["pageId"], _sum: { views: true }, where: { date: { gte: today }, pageId: { not: null } }, orderBy: { _sum: { views: "desc" } }, take: 5 }),
   ]);
+  const viewsByPage = await db.pageViewDaily.groupBy({ by: ["pageId"], _sum: { views: true }, where: { pageId: { in: review.map((r) => r.id) } } });
+  const topPages = await db.page.findMany({ where: { id: { in: topToday.map((t) => t.pageId!) } }, select: { id: true, h1: true, slug: true } });
   const perHour = new Map<string, number>();
   publishedDates.forEach((p) => { const k = p.publishedAt!.toISOString().slice(0, 13); perHour.set(k, (perHour.get(k) ?? 0) + 1); });
   const card = (p: { id: string; h1: string; kind: PageKind; criteria: unknown; status: string; stageAt: Date; slug?: string }) => ({
     id: p.id, title: p.h1, subtitle: subtitleFor(p.kind, p.criteria as Record<string, string | number>), status: p.status, since: p.stageAt.toISOString(), slug: p.slug,
+    views: viewsByPage.find((v) => v.pageId === p.id)?._sum.views ?? 0,
   });
   const working = columns.length > 0;
   const status: "paused" | "working" | "exhausted" | "quota" | "waiting" = !state.cfg.enabled ? "paused" : working ? "working" : state.pending.length === 0 ? "exhausted" : state.remainingToday === 0 ? "quota" : "waiting";
   return {
     status, nextSlot: state.nextSlot?.toISOString() ?? null,
-    kpis: { publishedToday, totalPublished, recordHour: Math.max(0, ...perHour.values()), pending: state.pending.length, quota: state.cfg.pagesPerDay, createdToday: state.createdToday },
+    kpis: {
+      publishedToday, totalPublished, recordHour: Math.max(0, ...perHour.values()), pending: state.pending.length, quota: state.cfg.pagesPerDay, createdToday: state.createdToday,
+      viewsToday: viewsToday._sum.views ?? 0, views30: views30._sum.views ?? 0,
+    },
+    topToday: topToday.map((t) => ({ title: topPages.find((p) => p.id === t.pageId)?.h1 ?? "", slug: topPages.find((p) => p.id === t.pageId)?.slug ?? "", views: t._sum.views ?? 0 })),
     columns: {
       QUEUED: columns.filter((c) => c.status === "QUEUED").map(card),
       BUILDING: columns.filter((c) => c.status === "BUILDING").map(card),
