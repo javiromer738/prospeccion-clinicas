@@ -12,7 +12,7 @@
     "db:demo": "tsx prisma/seed.ts --demo",
     "postinstall": "prisma generate",
     "typecheck": "tsc --noEmit",
-    "build:hostinger": "prisma migrate deploy && next build"
+    "build:hostinger": "npm install --include=dev --no-audit --no-fund && prisma migrate deploy && next build"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.10.1",
