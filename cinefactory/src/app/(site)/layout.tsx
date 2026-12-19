@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Script from "next/script";
 import { Track } from "@/components/site/Track";
 import { GENRES } from "@/lib/labels";
 import { getSetting } from "@/lib/settings";
@@ -21,7 +20,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <div className="flex min-h-dvh flex-col">
       {ads.adsenseClient && (
-        <Script async strategy="afterInteractive" crossOrigin="anonymous" src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.adsenseClient}`} />
+        // Etiqueta tal cual la pide AdSense: React 19 la coloca en el <head> del HTML servido, donde la busca el verificador
+        <script async crossOrigin="anonymous" src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.adsenseClient}`} />
       )}
       <header className="sticky top-0 z-30 border-b border-white/5 bg-[#0a0a0c]/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3.5">
