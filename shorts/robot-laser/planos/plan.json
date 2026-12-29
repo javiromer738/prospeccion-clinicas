@@ -1,0 +1,631 @@
+{
+ "plantilla": "robot.html",
+ "comun": {
+  "accent": "#0EA5FF",
+  "labels": [
+   [
+    "Robot",
+    ""
+   ]
+  ],
+  "title": "",
+  "subtitle": "",
+  "tam": "movil"
+ },
+ "subtitulos": {
+  "y": 0.7,
+  "tam": 112
+ },
+ "musica": {
+  "archivo": "audio/musica.wav",
+  "db": -2,
+  "entrada": 0.1,
+  "salida": 0.8
+ },
+ "planos": [
+  {
+   "nombre": "gancho",
+   "palabra": 0,
+   "spec": {
+    "modo": "gancho"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "pop",
+     0
+    ],
+    [
+     "brillo",
+     7,
+     -3
+    ]
+   ],
+   "que": "Robot cerrado limpiando, con el láser girando y el título"
+  },
+  {
+   "nombre": "pregunta",
+   "palabra": 13,
+   "spec": {
+    "modo": "pregunta"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "tic",
+     16,
+     -4
+    ]
+   ],
+   "que": "La torreta de cerca, girando"
+  },
+  {
+   "nombre": "abre",
+   "palabra": 21,
+   "spec": {
+    "modo": "abre"
+   },
+   "ev": {
+    "abre": 23
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      21,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "cajon",
+     25,
+     -5
+    ]
+   ],
+   "que": "Barre y se abre entero"
+  },
+  {
+   "nombre": "torreta",
+   "palabra": 26,
+   "spec": {
+    "modo": "torreta"
+   },
+   "ev": {
+    "et": 28
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      26,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "golpe",
+     28
+    ]
+   ],
+   "que": "Sube la torreta"
+  },
+  {
+   "nombre": "oscuras",
+   "palabra": 33,
+   "spec": {
+    "modo": "oscuras"
+   },
+   "ev": {
+    "et": 35,
+    "noche": 41
+   },
+   "efectos": [
+    [
+     "ding",
+     35,
+     -4
+    ],
+    [
+     "impacto",
+     43,
+     -4
+    ]
+   ],
+   "que": "Gira y se apaga la luz del salón"
+  },
+  {
+   "nombre": "tapa",
+   "palabra": 44,
+   "spec": {
+    "modo": "tapa"
+   },
+   "ev": {
+    "a": 46,
+    "b": 49
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      44,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "golpe",
+     46
+    ],
+    [
+     "golpe",
+     49
+    ]
+   ],
+   "que": "Tapa y parachoques"
+  },
+  {
+   "nombre": "silla",
+   "palabra": 50,
+   "spec": {
+    "modo": "silla"
+   },
+   "ev": {
+    "toca": 53
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      50,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "boing",
+     53,
+     -4
+    ]
+   ],
+   "que": "Toca la pata de una silla y gira"
+  },
+  {
+   "nombre": "placa",
+   "palabra": 60,
+   "spec": {
+    "modo": "placa"
+   },
+   "ev": {
+    "a": 61,
+    "b": 65
+   },
+   "efectos": [
+    [
+     "golpe",
+     61
+    ],
+    [
+     "brillo",
+     65,
+     -4
+    ]
+   ],
+   "que": "La placa recibe señales de los sensores"
+  },
+  {
+   "nombre": "escalera",
+   "palabra": 69,
+   "spec": {
+    "modo": "escalera"
+   },
+   "ev": {
+    "a": 71
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      69,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "error",
+     75,
+     -6
+    ]
+   ],
+   "que": "Se para al borde de la escalera"
+  },
+  {
+   "nombre": "deposito",
+   "palabra": 76,
+   "spec": {
+    "modo": "deposito"
+   },
+   "ev": {
+    "a": 78,
+    "cae": 79,
+    "b": 84
+   },
+   "efectos": [
+    [
+     "golpe",
+     78
+    ],
+    [
+     "golpe",
+     84
+    ]
+   ],
+   "que": "Cae la suciedad; sale el filtro"
+  },
+  {
+   "nombre": "lleno",
+   "palabra": 89,
+   "spec": {
+    "modo": "lleno"
+   },
+   "ev": {
+    "a": 94
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      89,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     94
+    ]
+   ],
+   "que": "El depósito se llena"
+  },
+  {
+   "nombre": "motor",
+   "palabra": 96,
+   "spec": {
+    "modo": "motor"
+   },
+   "ev": {
+    "a": 97,
+    "aire": 98,
+    "b": 106
+   },
+   "efectos": [
+    [
+     "golpe",
+     97
+    ],
+    [
+     "siseo",
+     98,
+     -8
+    ],
+    [
+     "pop",
+     106
+    ]
+   ],
+   "que": "El motor tira del aire"
+  },
+  {
+   "nombre": "bateria",
+   "palabra": 107,
+   "spec": {
+    "modo": "bateria"
+   },
+   "ev": {
+    "a": 108,
+    "baja": 109
+   },
+   "efectos": [
+    [
+     "golpe",
+     108
+    ]
+   ],
+   "que": "La batería baja de nivel"
+  },
+  {
+   "nombre": "base",
+   "palabra": 111,
+   "spec": {
+    "modo": "base"
+   },
+   "ev": {
+    "llega": 116
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      111,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "acierto",
+     116,
+     -4
+    ]
+   ],
+   "que": "Vuelve solo a la base"
+  },
+  {
+   "nombre": "cepillos",
+   "palabra": 117,
+   "spec": {
+    "modo": "cepillos"
+   },
+   "ev": {
+    "c": 118,
+    "a": 122
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      117,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "golpe",
+     120
+    ],
+    [
+     "pop",
+     122
+    ]
+   ],
+   "que": "Por debajo: ruedas y cepillo lateral"
+  },
+  {
+   "nombre": "rodillo",
+   "palabra": 129,
+   "spec": {
+    "modo": "rodillo"
+   },
+   "ev": {
+    "a": 131
+   },
+   "efectos": [
+    [
+     "golpe",
+     131
+    ]
+   ],
+   "que": "El rodillo recoge la pelusa"
+  },
+  {
+   "nombre": "rayo",
+   "palabra": 134,
+   "spec": {
+    "modo": "rayo"
+   },
+   "ev": {
+    "lanza": 137,
+    "rebota": 140,
+    "vuelve": 145,
+    "dist": 149
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      134,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "whoosh",
+     139,
+     -3
+    ],
+    [
+     "pop",
+     140
+    ],
+    [
+     "ding",
+     149,
+     -4
+    ]
+   ],
+   "que": "El rayo va a la pared y vuelve"
+  },
+  {
+   "nombre": "mapa",
+   "palabra": 150,
+   "spec": {
+    "modo": "mapa"
+   },
+   "ev": {
+    "plano": 161,
+    "casa": 164,
+    "a": 163
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      150,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "garabato",
+     156,
+     -4
+    ],
+    [
+     "subida",
+     161,
+     -8
+    ],
+    [
+     "acierto",
+     164,
+     -4
+    ]
+   ],
+   "que": "Punto a punto se forma el plano"
+  },
+  {
+   "nombre": "limpia",
+   "palabra": 165,
+   "spec": {
+    "modo": "limpia"
+   },
+   "ev": {
+    "a": 169,
+    "b": 173
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      165,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     169
+    ]
+   ],
+   "que": "Lo limpio y lo que falta"
+  },
+  {
+   "nombre": "camara",
+   "palabra": 176,
+   "spec": {
+    "modo": "camara"
+   },
+   "ev": {
+    "a": 184
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      176,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     184
+    ]
+   ],
+   "que": "Otro robot, con cámara"
+  },
+  {
+   "nombre": "ciegas",
+   "palabra": 185,
+   "spec": {
+    "modo": "ciegas"
+   },
+   "ev": {
+    "a": 188
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      185,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "boing",
+     190,
+     -6
+    ]
+   ],
+   "que": "Otro va a tumbos"
+  },
+  {
+   "nombre": "cierra",
+   "palabra": 191,
+   "spec": {
+    "modo": "cierra"
+   },
+   "ev": {
+    "cierra": 193,
+    "laser": 198,
+    "pa": 202
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      191,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "impacto",
+     195,
+     -4
+    ],
+    [
+     "ding",
+     198,
+     -3
+    ],
+    [
+     "pop",
+     202
+    ]
+   ],
+   "que": "El robot se cierra"
+  },
+  {
+   "nombre": "final",
+   "palabra": 203,
+   "spec": {
+    "modo": "final"
+   },
+   "ev": {
+    "url": 206,
+    "bio": 209
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      203,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "brillo",
+     206,
+     -4
+    ],
+    [
+     "pop",
+     209
+    ]
+   ],
+   "que": "Robot cerrado y la web arriba"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "template": "robot.html",
+ "accent": "#0EA5FF",
+ "labels": [
+  [
+   "Robot",
+   ""
+  ]
+ ],
+ "title": "",
+ "subtitle": "",
+ "tam": "movil",
+ "modo": "cepillos",
+ "duracion": 3.917,
+ "plano": 3.667,
+ "inicio": 30.7,
+ "ev": {
+  "c": 0.162,
+  "a": 1.639
+ }
+}

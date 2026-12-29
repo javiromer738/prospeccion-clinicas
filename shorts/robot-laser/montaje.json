@@ -1,0 +1,100 @@
+{
+ "planos": [
+  {
+   "clip": "planos/01-gancho.mp4",
+   "palabra": 0
+  },
+  {
+   "clip": "planos/02-pregunta.mp4",
+   "palabra": 13
+  },
+  {
+   "clip": "planos/03-abre.mp4",
+   "palabra": 21
+  },
+  {
+   "clip": "planos/04-torreta.mp4",
+   "palabra": 26
+  },
+  {
+   "clip": "planos/05-oscuras.mp4",
+   "palabra": 33
+  },
+  {
+   "clip": "planos/06-tapa.mp4",
+   "palabra": 44
+  },
+  {
+   "clip": "planos/07-silla.mp4",
+   "palabra": 50
+  },
+  {
+   "clip": "planos/08-placa.mp4",
+   "palabra": 60
+  },
+  {
+   "clip": "planos/09-escalera.mp4",
+   "palabra": 69
+  },
+  {
+   "clip": "planos/10-deposito.mp4",
+   "palabra": 76
+  },
+  {
+   "clip": "planos/11-lleno.mp4",
+   "palabra": 89
+  },
+  {
+   "clip": "planos/12-motor.mp4",
+   "palabra": 96
+  },
+  {
+   "clip": "planos/13-bateria.mp4",
+   "palabra": 107
+  },
+  {
+   "clip": "planos/14-base.mp4",
+   "palabra": 111
+  },
+  {
+   "clip": "planos/15-cepillos.mp4",
+   "palabra": 117
+  },
+  {
+   "clip": "planos/16-rodillo.mp4",
+   "palabra": 129
+  },
+  {
+   "clip": "planos/17-rayo.mp4",
+   "palabra": 134
+  },
+  {
+   "clip": "planos/18-mapa.mp4",
+   "palabra": 150
+  },
+  {
+   "clip": "planos/19-limpia.mp4",
+   "palabra": 165
+  },
+  {
+   "clip": "planos/20-camara.mp4",
+   "palabra": 176
+  },
+  {
+   "clip": "planos/21-ciegas.mp4",
+   "palabra": 185
+  },
+  {
+   "clip": "planos/22-cierra.mp4",
+   "palabra": 191
+  },
+  {
+   "clip": "planos/23-final.mp4",
+   "palabra": 203
+  }
+ ],
+ "subtitulos": {
+  "y": 0.7,
+  "tam": 112
+ }
+}
