@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#0284C7"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="url(#g)"/>
+<!-- casa -->
+<path d="M540 175 L880 455 V800 Q880 850 830 850 H250 Q200 850 200 800 V455 Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+<!-- haz del láser -->
+<path d="M540 590 L356 385 A276 276 0 0 1 724 385 Z" fill="#0EA5FF" opacity=".28"/>
+<!-- robot visto desde arriba -->
+<circle cx="540" cy="620" r="188" fill="#0F2A43"/>
+<circle cx="540" cy="620" r="150" fill="none" stroke="#2C5273" stroke-width="10"/>
+<circle cx="540" cy="590" r="66" fill="#fff"/>
+<circle cx="540" cy="590" r="34" fill="#0EA5FF"/>
+<rect x="500" y="712" width="80" height="18" rx="9" fill="#0EA5FF"/>
+</svg>
