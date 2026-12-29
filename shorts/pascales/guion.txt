@@ -1,5 +1,4 @@
 Un robot aspirador puede tener diez mil pascales y dejarse los pelos en el suelo.
-Y no, no está roto.
 Diez mil pascales suenan a huracán.
 Pero es la fuerza justa para subir agua un metro por una pajita.
 Y ojo a cómo se mide: normalmente, con la entrada de aire tapada.
