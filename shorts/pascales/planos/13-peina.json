@@ -1,0 +1,17 @@
+{
+ "template": "robot.html",
+ "accent": "#0EA5FF",
+ "labels": [
+  [
+   "Robot",
+   ""
+  ]
+ ],
+ "title": "",
+ "subtitle": "",
+ "tam": "movil",
+ "modo": "peina",
+ "duracion": 2.15,
+ "plano": 1.9,
+ "inicio": 30.833333
+}

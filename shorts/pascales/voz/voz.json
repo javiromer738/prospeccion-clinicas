@@ -1,0 +1,16 @@
+{
+ "idioma": "es-ES",
+ "voz": "diego",
+ "voz_id": "399002e9-7f7d-42d4-a6a8-9b91bd809b9d",
+ "modelo": "sonic-3.6",
+ "texto": "Un robot aspirador puede tener diez mil pascales y dejarse los pelos en el suelo. Diez mil pascales suenan a huracán. Pero es la fuerza justa para subir agua un metro por una pajita. Y ojo a cómo se mide: normalmente, con la entrada de aire tapada. Si está tapada, no pasa el aire. Y tampoco pasa un pelo. En tu casa, la boca va abierta y no sella contra el suelo. Así que parte de esa fuerza se escapa. Vamos a abrirlo. Arriba, el motor: tira del aire. En medio, el filtro: si está lleno de polvo, el aire no pasa. Es como respirar con la nariz tapada. Y abajo, el que casi nadie mira: el rodillo. Gira, peina la alfombra, despega el pelo y lo lanza hacia dentro. Pero si es de cerdas, el pelo largo se enrolla. Y se enrolla. Hasta que parece un ovillo y apenas toca el suelo. Los de goma se enredan menos, aunque ninguno se libra del todo. Por eso, un robot con menos pascales y mejor cepillo puede limpiar más. Antes de comprar uno, dale la vuelta: mira el cepillo, no solo el número. Y si ya tienes uno, quítale los pelos al rodillo. Es gratis. Los comparamos en casaslimpias punto store. Enlace en la bio.",
+ "palabras": 214,
+ "pps_natural": 3.11,
+ "pps_objetivo": 3.7,
+ "atempo": 1.026,
+ "pausa_max": 0.18,
+ "pps": 3.69,
+ "duracion": 58.136,
+ "caracteres": 1110,
+ "tope": 59.5
+}

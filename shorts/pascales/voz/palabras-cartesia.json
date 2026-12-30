@@ -1,0 +1,1072 @@
+[
+ {
+  "texto": "Un",
+  "ini": 0.11882962,
+  "fin": 0.2
+ },
+ {
+  "texto": "robot",
+  "ini": 0.2,
+  "fin": 0.44
+ },
+ {
+  "texto": "aspirador",
+  "ini": 0.4400002,
+  "fin": 1
+ },
+ {
+  "texto": "puede",
+  "ini": 1.000004,
+  "fin": 1.24
+ },
+ {
+  "texto": "tener",
+  "ini": 1.24,
+  "fin": 1.64
+ },
+ {
+  "texto": "diez",
+  "ini": 1.6400094,
+  "fin": 1.96
+ },
+ {
+  "texto": "mil",
+  "ini": 1.96,
+  "fin": 2.2
+ },
+ {
+  "texto": "pascales",
+  "ini": 2.2,
+  "fin": 2.84
+ },
+ {
+  "texto": "y",
+  "ini": 2.84,
+  "fin": 2.92
+ },
+ {
+  "texto": "dejarse",
+  "ini": 2.92,
+  "fin": 3.32
+ },
+ {
+  "texto": "los",
+  "ini": 3.32,
+  "fin": 3.4
+ },
+ {
+  "texto": "pelos",
+  "ini": 3.4,
+  "fin": 3.64
+ },
+ {
+  "texto": "en",
+  "ini": 3.64,
+  "fin": 3.72
+ },
+ {
+  "texto": "el",
+  "ini": 3.72,
+  "fin": 3.8
+ },
+ {
+  "texto": "suelo.",
+  "ini": 3.8,
+  "fin": 4.12
+ },
+ {
+  "texto": "Diez",
+  "ini": 4.576152,
+  "fin": 4.76
+ },
+ {
+  "texto": "mil",
+  "ini": 4.76,
+  "fin": 4.92
+ },
+ {
+  "texto": "pascales",
+  "ini": 4.92,
+  "fin": 5.4
+ },
+ {
+  "texto": "suenan",
+  "ini": 5.4,
+  "fin": 5.64
+ },
+ {
+  "texto": "a",
+  "ini": 5.64,
+  "fin": 5.72
+ },
+ {
+  "texto": "huracán.",
+  "ini": 5.7200003,
+  "fin": 6.12
+ },
+ {
+  "texto": "Pero",
+  "ini": 6.7598886,
+  "fin": 6.92
+ },
+ {
+  "texto": "es",
+  "ini": 6.92,
+  "fin": 7
+ },
+ {
+  "texto": "la",
+  "ini": 7,
+  "fin": 7.08
+ },
+ {
+  "texto": "fuerza",
+  "ini": 7.08,
+  "fin": 7.4
+ },
+ {
+  "texto": "justa",
+  "ini": 7.4,
+  "fin": 7.8
+ },
+ {
+  "texto": "para",
+  "ini": 7.8,
+  "fin": 8.04
+ },
+ {
+  "texto": "subir",
+  "ini": 8.04,
+  "fin": 8.28
+ },
+ {
+  "texto": "agua",
+  "ini": 8.28,
+  "fin": 8.6
+ },
+ {
+  "texto": "un",
+  "ini": 8.673319,
+  "fin": 8.84
+ },
+ {
+  "texto": "metro",
+  "ini": 8.84,
+  "fin": 9.24
+ },
+ {
+  "texto": "por",
+  "ini": 9.24,
+  "fin": 9.4
+ },
+ {
+  "texto": "una",
+  "ini": 9.4,
+  "fin": 9.56
+ },
+ {
+  "texto": "pajita.",
+  "ini": 9.56,
+  "fin": 9.96
+ },
+ {
+  "texto": "Y",
+  "ini": 10.598574,
+  "fin": 10.84
+ },
+ {
+  "texto": "ojo",
+  "ini": 10.84,
+  "fin": 11.08
+ },
+ {
+  "texto": "a",
+  "ini": 11.08,
+  "fin": 11.16
+ },
+ {
+  "texto": "cómo",
+  "ini": 11.16,
+  "fin": 11.32
+ },
+ {
+  "texto": "se",
+  "ini": 11.32,
+  "fin": 11.4
+ },
+ {
+  "texto": "mide:",
+  "ini": 11.4,
+  "fin": 11.64
+ },
+ {
+  "texto": "normalmente,",
+  "ini": 11.869204,
+  "fin": 12.6
+ },
+ {
+  "texto": "con",
+  "ini": 12.839891,
+  "fin": 13
+ },
+ {
+  "texto": "la",
+  "ini": 13,
+  "fin": 13.08
+ },
+ {
+  "texto": "entrada",
+  "ini": 13.08,
+  "fin": 13.56
+ },
+ {
+  "texto": "de",
+  "ini": 13.56,
+  "fin": 13.64
+ },
+ {
+  "texto": "aire",
+  "ini": 13.64,
+  "fin": 13.8
+ },
+ {
+  "texto": "tapada.",
+  "ini": 13.8,
+  "fin": 14.2
+ },
+ {
+  "texto": "Si",
+  "ini": 14.643445,
+  "fin": 14.84
+ },
+ {
+  "texto": "está",
+  "ini": 14.84,
+  "fin": 15
+ },
+ {
+  "texto": "tapada,",
+  "ini": 15,
+  "fin": 15.48
+ },
+ {
+  "texto": "no",
+  "ini": 15.626256,
+  "fin": 15.8
+ },
+ {
+  "texto": "pasa",
+  "ini": 15.8,
+  "fin": 16.12
+ },
+ {
+  "texto": "el",
+  "ini": 16.12,
+  "fin": 16.2
+ },
+ {
+  "texto": "aire.",
+  "ini": 16.2,
+  "fin": 16.44
+ },
+ {
+  "texto": "Y",
+  "ini": 16.866241,
+  "fin": 17
+ },
+ {
+  "texto": "tampoco",
+  "ini": 17,
+  "fin": 17.24
+ },
+ {
+  "texto": "pasa",
+  "ini": 17.24,
+  "fin": 17.48
+ },
+ {
+  "texto": "un",
+  "ini": 17.48,
+  "fin": 17.56
+ },
+ {
+  "texto": "pelo.",
+  "ini": 17.56,
+  "fin": 17.8
+ },
+ {
+  "texto": "En",
+  "ini": 18.51914,
+  "fin": 18.6
+ },
+ {
+  "texto": "tu",
+  "ini": 18.6,
+  "fin": 18.68
+ },
+ {
+  "texto": "casa,",
+  "ini": 18.68,
+  "fin": 19.08
+ },
+ {
+  "texto": "la",
+  "ini": 19.313942,
+  "fin": 19.48
+ },
+ {
+  "texto": "boca",
+  "ini": 19.48,
+  "fin": 19.64
+ },
+ {
+  "texto": "va",
+  "ini": 19.64,
+  "fin": 19.8
+ },
+ {
+  "texto": "abierta",
+  "ini": 19.8,
+  "fin": 20.36
+ },
+ {
+  "texto": "y",
+  "ini": 20.390144,
+  "fin": 20.52
+ },
+ {
+  "texto": "no",
+  "ini": 20.52,
+  "fin": 20.68
+ },
+ {
+  "texto": "sella",
+  "ini": 20.68,
+  "fin": 21.08
+ },
+ {
+  "texto": "contra",
+  "ini": 21.08,
+  "fin": 21.32
+ },
+ {
+  "texto": "el",
+  "ini": 21.32,
+  "fin": 21.4
+ },
+ {
+  "texto": "suelo.",
+  "ini": 21.4,
+  "fin": 21.72
+ },
+ {
+  "texto": "Así",
+  "ini": 22.07492,
+  "fin": 22.28
+ },
+ {
+  "texto": "que",
+  "ini": 22.28,
+  "fin": 22.36
+ },
+ {
+  "texto": "parte",
+  "ini": 22.36,
+  "fin": 22.68
+ },
+ {
+  "texto": "de",
+  "ini": 22.68,
+  "fin": 22.76
+ },
+ {
+  "texto": "esa",
+  "ini": 22.76,
+  "fin": 22.92
+ },
+ {
+  "texto": "fuerza",
+  "ini": 22.92,
+  "fin": 23.24
+ },
+ {
+  "texto": "se",
+  "ini": 23.24,
+  "fin": 23.4
+ },
+ {
+  "texto": "escapa.",
+  "ini": 23.4,
+  "fin": 23.88
+ },
+ {
+  "texto": "Vamos",
+  "ini": 24.223362,
+  "fin": 24.52
+ },
+ {
+  "texto": "a",
+  "ini": 24.52,
+  "fin": 24.6
+ },
+ {
+  "texto": "abrirlo.",
+  "ini": 24.6,
+  "fin": 24.92
+ },
+ {
+  "texto": "Arriba,",
+  "ini": 25.559038,
+  "fin": 26.04
+ },
+ {
+  "texto": "el",
+  "ini": 26.188957,
+  "fin": 26.36
+ },
+ {
+  "texto": "motor:",
+  "ini": 26.36,
+  "fin": 26.68
+ },
+ {
+  "texto": "tira",
+  "ini": 26.891052,
+  "fin": 27.08
+ },
+ {
+  "texto": "del",
+  "ini": 27.08,
+  "fin": 27.24
+ },
+ {
+  "texto": "aire.",
+  "ini": 27.24,
+  "fin": 27.56
+ },
+ {
+  "texto": "En",
+  "ini": 27.947483,
+  "fin": 28.04
+ },
+ {
+  "texto": "medio,",
+  "ini": 28.04,
+  "fin": 28.52
+ },
+ {
+  "texto": "el",
+  "ini": 28.651682,
+  "fin": 28.76
+ },
+ {
+  "texto": "filtro:",
+  "ini": 28.76,
+  "fin": 29.32
+ },
+ {
+  "texto": "si",
+  "ini": 29.50996,
+  "fin": 29.72
+ },
+ {
+  "texto": "está",
+  "ini": 29.72,
+  "fin": 29.88
+ },
+ {
+  "texto": "lleno",
+  "ini": 29.88,
+  "fin": 30.12
+ },
+ {
+  "texto": "de",
+  "ini": 30.12,
+  "fin": 30.2
+ },
+ {
+  "texto": "polvo,",
+  "ini": 30.2,
+  "fin": 30.68
+ },
+ {
+  "texto": "el",
+  "ini": 30.759975,
+  "fin": 30.84
+ },
+ {
+  "texto": "aire",
+  "ini": 30.84,
+  "fin": 31.08
+ },
+ {
+  "texto": "no",
+  "ini": 31.08,
+  "fin": 31.24
+ },
+ {
+  "texto": "pasa.",
+  "ini": 31.24,
+  "fin": 31.56
+ },
+ {
+  "texto": "Es",
+  "ini": 31.947432,
+  "fin": 32.04
+ },
+ {
+  "texto": "como",
+  "ini": 32.04,
+  "fin": 32.28
+ },
+ {
+  "texto": "respirar",
+  "ini": 32.28,
+  "fin": 32.68
+ },
+ {
+  "texto": "con",
+  "ini": 32.68,
+  "fin": 32.84
+ },
+ {
+  "texto": "la",
+  "ini": 32.84,
+  "fin": 32.92
+ },
+ {
+  "texto": "nariz",
+  "ini": 32.92,
+  "fin": 33.24
+ },
+ {
+  "texto": "tapada.",
+  "ini": 33.24,
+  "fin": 33.64
+ },
+ {
+  "texto": "Y",
+  "ini": 34.21095,
+  "fin": 34.36
+ },
+ {
+  "texto": "abajo,",
+  "ini": 34.36,
+  "fin": 34.84
+ },
+ {
+  "texto": "el",
+  "ini": 35.14603,
+  "fin": 35.32
+ },
+ {
+  "texto": "que",
+  "ini": 35.32,
+  "fin": 35.4
+ },
+ {
+  "texto": "casi",
+  "ini": 35.4,
+  "fin": 35.64
+ },
+ {
+  "texto": "nadie",
+  "ini": 35.64,
+  "fin": 35.88
+ },
+ {
+  "texto": "mira:",
+  "ini": 35.88,
+  "fin": 36.2
+ },
+ {
+  "texto": "el",
+  "ini": 36.674156,
+  "fin": 36.84
+ },
+ {
+  "texto": "rodillo.",
+  "ini": 36.84,
+  "fin": 37.24
+ },
+ {
+  "texto": "Gira,",
+  "ini": 37.763496,
+  "fin": 38.36
+ },
+ {
+  "texto": "peina",
+  "ini": 38.51879,
+  "fin": 38.84
+ },
+ {
+  "texto": "la",
+  "ini": 38.84,
+  "fin": 38.92
+ },
+ {
+  "texto": "alfombra,",
+  "ini": 38.920002,
+  "fin": 39.64
+ },
+ {
+  "texto": "despega",
+  "ini": 39.879467,
+  "fin": 40.28
+ },
+ {
+  "texto": "el",
+  "ini": 40.28,
+  "fin": 40.36
+ },
+ {
+  "texto": "pelo",
+  "ini": 40.360012,
+  "fin": 40.84
+ },
+ {
+  "texto": "y",
+  "ini": 40.91914,
+  "fin": 41
+ },
+ {
+  "texto": "lo",
+  "ini": 41,
+  "fin": 41.16
+ },
+ {
+  "texto": "lanza",
+  "ini": 41.16,
+  "fin": 41.48
+ },
+ {
+  "texto": "hacia",
+  "ini": 41.48,
+  "fin": 41.64
+ },
+ {
+  "texto": "dentro.",
+  "ini": 41.64,
+  "fin": 42.04
+ },
+ {
+  "texto": "Pero",
+  "ini": 42.518364,
+  "fin": 42.68
+ },
+ {
+  "texto": "si",
+  "ini": 42.68,
+  "fin": 42.76
+ },
+ {
+  "texto": "es",
+  "ini": 42.76,
+  "fin": 42.84
+ },
+ {
+  "texto": "de",
+  "ini": 42.84,
+  "fin": 42.92
+ },
+ {
+  "texto": "cerdas,",
+  "ini": 42.920002,
+  "fin": 43.48
+ },
+ {
+  "texto": "el",
+  "ini": 43.71955,
+  "fin": 43.88
+ },
+ {
+  "texto": "pelo",
+  "ini": 43.88,
+  "fin": 44.12
+ },
+ {
+  "texto": "largo",
+  "ini": 44.12,
+  "fin": 44.44
+ },
+ {
+  "texto": "se",
+  "ini": 44.44,
+  "fin": 44.52
+ },
+ {
+  "texto": "enrolla.",
+  "ini": 44.52,
+  "fin": 45
+ },
+ {
+  "texto": "Y",
+  "ini": 45.46053,
+  "fin": 45.56
+ },
+ {
+  "texto": "se",
+  "ini": 45.56,
+  "fin": 45.72
+ },
+ {
+  "texto": "enrolla.",
+  "ini": 45.72,
+  "fin": 46.12
+ },
+ {
+  "texto": "Hasta",
+  "ini": 46.519035,
+  "fin": 46.76
+ },
+ {
+  "texto": "que",
+  "ini": 46.76,
+  "fin": 46.84
+ },
+ {
+  "texto": "parece",
+  "ini": 46.84,
+  "fin": 47.16
+ },
+ {
+  "texto": "un",
+  "ini": 47.16,
+  "fin": 47.24
+ },
+ {
+  "texto": "ovillo",
+  "ini": 47.24,
+  "fin": 47.64
+ },
+ {
+  "texto": "y",
+  "ini": 47.841415,
+  "fin": 47.96
+ },
+ {
+  "texto": "apenas",
+  "ini": 47.96,
+  "fin": 48.36
+ },
+ {
+  "texto": "toca",
+  "ini": 48.36,
+  "fin": 48.6
+ },
+ {
+  "texto": "el",
+  "ini": 48.6,
+  "fin": 48.68
+ },
+ {
+  "texto": "suelo.",
+  "ini": 48.68,
+  "fin": 49
+ },
+ {
+  "texto": "Los",
+  "ini": 49.63986,
+  "fin": 49.8
+ },
+ {
+  "texto": "de",
+  "ini": 49.8,
+  "fin": 49.88
+ },
+ {
+  "texto": "goma",
+  "ini": 49.88,
+  "fin": 50.04
+ },
+ {
+  "texto": "se",
+  "ini": 50.04,
+  "fin": 50.2
+ },
+ {
+  "texto": "enredan",
+  "ini": 50.2,
+  "fin": 50.52
+ },
+ {
+  "texto": "menos,",
+  "ini": 50.52,
+  "fin": 50.92
+ },
+ {
+  "texto": "aunque",
+  "ini": 51.154644,
+  "fin": 51.4
+ },
+ {
+  "texto": "ninguno",
+  "ini": 51.4,
+  "fin": 51.72
+ },
+ {
+  "texto": "se",
+  "ini": 51.72,
+  "fin": 51.88
+ },
+ {
+  "texto": "libra",
+  "ini": 51.88,
+  "fin": 52.12
+ },
+ {
+  "texto": "del",
+  "ini": 52.12,
+  "fin": 52.28
+ },
+ {
+  "texto": "todo.",
+  "ini": 52.28,
+  "fin": 52.6
+ },
+ {
+  "texto": "Por",
+  "ini": 52.928265,
+  "fin": 53.16
+ },
+ {
+  "texto": "eso,",
+  "ini": 53.16,
+  "fin": 53.48
+ },
+ {
+  "texto": "un",
+  "ini": 53.647972,
+  "fin": 53.8
+ },
+ {
+  "texto": "robot",
+  "ini": 53.8,
+  "fin": 54.12
+ },
+ {
+  "texto": "con",
+  "ini": 54.12,
+  "fin": 54.28
+ },
+ {
+  "texto": "menos",
+  "ini": 54.28,
+  "fin": 54.52
+ },
+ {
+  "texto": "pascales",
+  "ini": 54.52,
+  "fin": 55
+ },
+ {
+  "texto": "y",
+  "ini": 55,
+  "fin": 55.16
+ },
+ {
+  "texto": "mejor",
+  "ini": 55.16,
+  "fin": 55.4
+ },
+ {
+  "texto": "cepillo",
+  "ini": 55.4,
+  "fin": 55.88
+ },
+ {
+  "texto": "puede",
+  "ini": 56.02493,
+  "fin": 56.28
+ },
+ {
+  "texto": "limpiar",
+  "ini": 56.28,
+  "fin": 56.68
+ },
+ {
+  "texto": "más.",
+  "ini": 56.68,
+  "fin": 57.08
+ },
+ {
+  "texto": "Antes",
+  "ini": 57.39981,
+  "fin": 57.64
+ },
+ {
+  "texto": "de",
+  "ini": 57.64,
+  "fin": 57.72
+ },
+ {
+  "texto": "comprar",
+  "ini": 57.72,
+  "fin": 58.04
+ },
+ {
+  "texto": "uno,",
+  "ini": 58.04,
+  "fin": 58.36
+ },
+ {
+  "texto": "dale",
+  "ini": 58.50837,
+  "fin": 58.76
+ },
+ {
+  "texto": "la",
+  "ini": 58.76,
+  "fin": 58.84
+ },
+ {
+  "texto": "vuelta:",
+  "ini": 58.84,
+  "fin": 59.24
+ },
+ {
+  "texto": "mira",
+  "ini": 59.538033,
+  "fin": 59.72
+ },
+ {
+  "texto": "el",
+  "ini": 59.72,
+  "fin": 59.88
+ },
+ {
+  "texto": "cepillo,",
+  "ini": 59.88,
+  "fin": 60.36
+ },
+ {
+  "texto": "no",
+  "ini": 60.440777,
+  "fin": 60.6
+ },
+ {
+  "texto": "solo",
+  "ini": 60.6,
+  "fin": 60.84
+ },
+ {
+  "texto": "el",
+  "ini": 60.84,
+  "fin": 60.92
+ },
+ {
+  "texto": "número.",
+  "ini": 60.92,
+  "fin": 61.32
+ },
+ {
+  "texto": "Y",
+  "ini": 61.61601,
+  "fin": 61.72
+ },
+ {
+  "texto": "si",
+  "ini": 61.72,
+  "fin": 61.88
+ },
+ {
+  "texto": "ya",
+  "ini": 61.88,
+  "fin": 61.96
+ },
+ {
+  "texto": "tienes",
+  "ini": 61.96,
+  "fin": 62.2
+ },
+ {
+  "texto": "uno,",
+  "ini": 62.2,
+  "fin": 62.52
+ },
+ {
+  "texto": "quítale",
+  "ini": 62.76299,
+  "fin": 63.16
+ },
+ {
+  "texto": "los",
+  "ini": 63.16,
+  "fin": 63.32
+ },
+ {
+  "texto": "pelos",
+  "ini": 63.32,
+  "fin": 63.56
+ },
+ {
+  "texto": "al",
+  "ini": 63.56,
+  "fin": 63.64
+ },
+ {
+  "texto": "rodillo.",
+  "ini": 63.64,
+  "fin": 64.12
+ },
+ {
+  "texto": "Es",
+  "ini": 64.27804,
+  "fin": 64.44
+ },
+ {
+  "texto": "gratis.",
+  "ini": 64.44,
+  "fin": 64.92
+ },
+ {
+  "texto": "Los",
+  "ini": 65.159805,
+  "fin": 65.32
+ },
+ {
+  "texto": "comparamos",
+  "ini": 65.32,
+  "fin": 65.8
+ },
+ {
+  "texto": "en",
+  "ini": 65.8,
+  "fin": 66.04
+ },
+ {
+  "texto": "casaslimpias",
+  "ini": 66.0401,
+  "fin": 66.84
+ },
+ {
+  "texto": "punto",
+  "ini": 66.84001,
+  "fin": 67.24
+ },
+ {
+  "texto": "store.",
+  "ini": 67.24,
+  "fin": 67.56
+ },
+ {
+  "texto": "Enlace",
+  "ini": 67.79975,
+  "fin": 68.36
+ },
+ {
+  "texto": "en",
+  "ini": 68.36,
+  "fin": 68.44
+ },
+ {
+  "texto": "la",
+  "ini": 68.44,
+  "fin": 68.6
+ },
+ {
+  "texto": "bio.",
+  "ini": 68.6,
+  "fin": 68.84
+ }
+]

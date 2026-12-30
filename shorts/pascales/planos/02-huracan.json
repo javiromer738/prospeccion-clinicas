@@ -1,0 +1,17 @@
+{
+ "template": "robot.html",
+ "accent": "#0EA5FF",
+ "labels": [
+  [
+   "Robot",
+   ""
+  ]
+ ],
+ "title": "",
+ "subtitle": "",
+ "tam": "movil",
+ "modo": "huracan",
+ "duracion": 1.983,
+ "plano": 1.733,
+ "inicio": 4.066667
+}

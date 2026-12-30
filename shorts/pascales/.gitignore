@@ -1,0 +1,10 @@
+.work/
+*.mp4
+*.snaps/
+audio/efectos/
+audio/musica.wav
+*.parcial.mp4
+planos/*.sheet.jpg
+renders/
+audio/
+!entrega/*.mp4

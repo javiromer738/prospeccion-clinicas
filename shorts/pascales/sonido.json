@@ -1,0 +1,274 @@
+{
+ "musica": {
+  "archivo": "audio/musica.wav",
+  "db": -2,
+  "entrada": 0.1,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 0
+  },
+  {
+   "archivo": "audio/efectos/error.wav",
+   "palabra": 11,
+   "db": -8
+  },
+  {
+   "archivo": "audio/efectos/siseo.wav",
+   "palabra": 16,
+   "db": -6
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 21,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/subida.wav",
+   "palabra": 26,
+   "db": -8
+  },
+  {
+   "archivo": "audio/efectos/ding.wav",
+   "palabra": 30,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 34,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/golpe.wav",
+   "palabra": 43
+  },
+  {
+   "archivo": "audio/efectos/ding.wav",
+   "palabra": 46,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 47,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 57
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 59,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 68
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 72,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/error.wav",
+   "palabra": 79,
+   "db": -8
+  },
+  {
+   "archivo": "audio/efectos/cajon.wav",
+   "palabra": 82,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/golpe.wav",
+   "palabra": 85
+  },
+  {
+   "archivo": "audio/efectos/siseo.wav",
+   "palabra": 86,
+   "db": -8
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 89,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/golpe.wav",
+   "palabra": 92
+  },
+  {
+   "archivo": "audio/efectos/impacto.wav",
+   "palabra": 100,
+   "db": -6
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 102,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/boing.wav",
+   "palabra": 107,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 109,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/golpe.wav",
+   "palabra": 117
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 118,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/garabato.wav",
+   "palabra": 119,
+   "db": -8
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 122,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 128
+  },
+  {
+   "archivo": "audio/efectos/golpe.wav",
+   "palabra": 134
+  },
+  {
+   "archivo": "audio/efectos/garabato.wav",
+   "palabra": 139,
+   "db": -8
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 140,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/boing.wav",
+   "palabra": 147,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 148,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/error.wav",
+   "palabra": 150,
+   "db": -8
+  },
+  {
+   "archivo": "audio/efectos/golpe.wav",
+   "palabra": 155
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 159,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/tic.wav",
+   "palabra": 162,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 165,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 170
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 175
+  },
+  {
+   "archivo": "audio/efectos/acierto.wav",
+   "palabra": 177,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 178,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/cajon.wav",
+   "palabra": 184,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/brillo.wav",
+   "palabra": 187,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 192,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/tic.wav",
+   "palabra": 198,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efectos/tic.wav",
+   "palabra": 200,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efectos/acierto.wav",
+   "palabra": 203,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 204,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/brillo.wav",
+   "palabra": 207,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 210
+  }
+ ]
+}

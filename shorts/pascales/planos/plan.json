@@ -1,0 +1,636 @@
+{
+ "plantilla": "robot.html",
+ "comun": {
+  "accent": "#0EA5FF",
+  "labels": [
+   [
+    "Robot",
+    ""
+   ]
+  ],
+  "title": "",
+  "subtitle": "",
+  "tam": "movil"
+ },
+ "subtitulos": {
+  "y": 0.7,
+  "tam": 112
+ },
+ "musica": {
+  "archivo": "audio/musica.wav",
+  "db": -2,
+  "entrada": 0.1,
+  "salida": 0.8
+ },
+ "planos": [
+  {
+   "nombre": "gancho",
+   "palabra": 0,
+   "spec": {
+    "modo": "gancho"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "pop",
+     0
+    ],
+    [
+     "error",
+     11,
+     -8
+    ]
+   ],
+   "que": "El robot pasa y los pelos se quedan"
+  },
+  {
+   "nombre": "huracan",
+   "palabra": 15,
+   "spec": {
+    "modo": "huracan"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "siseo",
+     16,
+     -6
+    ]
+   ],
+   "que": "Un torbellino alrededor del robot"
+  },
+  {
+   "nombre": "pajita",
+   "palabra": 21,
+   "spec": {
+    "modo": "pajita"
+   },
+   "ev": {
+    "sube": 24,
+    "a": 29
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      21,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "subida",
+     26,
+     -8
+    ],
+    [
+     "ding",
+     30,
+     -4
+    ]
+   ],
+   "que": "El agua sube un metro por una pajita"
+  },
+  {
+   "nombre": "medir",
+   "palabra": 34,
+   "spec": {
+    "modo": "medir"
+   },
+   "ev": {
+    "a": 43,
+    "b": 46
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      34,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "golpe",
+     43
+    ],
+    [
+     "ding",
+     46,
+     -4
+    ]
+   ],
+   "que": "Se tapa la entrada y el manómetro sube"
+  },
+  {
+   "nombre": "nopasa",
+   "palabra": 47,
+   "spec": {
+    "modo": "nopasa"
+   },
+   "ev": {
+    "a": 57
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      47,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     57
+    ]
+   ],
+   "que": "El aire y los pelos chocan con la tapa"
+  },
+  {
+   "nombre": "casa",
+   "palabra": 59,
+   "spec": {
+    "modo": "casa"
+   },
+   "ev": {
+    "a": 67
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      59,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     68
+    ]
+   ],
+   "que": "El robot en el suelo, con un hueco debajo"
+  },
+  {
+   "nombre": "escapa",
+   "palabra": 72,
+   "spec": {
+    "modo": "escapa"
+   },
+   "ev": {
+    "a": 77
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      72,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "error",
+     79,
+     -8
+    ]
+   ],
+   "que": "La aguja baja"
+  },
+  {
+   "nombre": "abre",
+   "palabra": 80,
+   "spec": {
+    "modo": "abre"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "cajon",
+     82,
+     -5
+    ]
+   ],
+   "que": "El robot se abre entero"
+  },
+  {
+   "nombre": "motor",
+   "palabra": 84,
+   "spec": {
+    "modo": "motor"
+   },
+   "ev": {
+    "a": 85,
+    "aire": 86
+   },
+   "efectos": [
+    [
+     "golpe",
+     85
+    ],
+    [
+     "siseo",
+     86,
+     -8
+    ]
+   ],
+   "que": "El motor tira del aire"
+  },
+  {
+   "nombre": "filtro",
+   "palabra": 89,
+   "spec": {
+    "modo": "filtro"
+   },
+   "ev": {
+    "a": 92,
+    "sucio": 94,
+    "no": 100
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      89,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "golpe",
+     92
+    ],
+    [
+     "impacto",
+     100,
+     -6
+    ]
+   ],
+   "que": "El filtro se llena y el aire no pasa"
+  },
+  {
+   "nombre": "nariz",
+   "palabra": 102,
+   "spec": {
+    "modo": "nariz"
+   },
+   "ev": {
+    "a": 107
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      102,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "boing",
+     107,
+     -4
+    ]
+   ],
+   "que": "Una pinza tapa una nariz"
+  },
+  {
+   "nombre": "rodillo",
+   "palabra": 109,
+   "spec": {
+    "modo": "rodillo"
+   },
+   "ev": {
+    "a": 116
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      109,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "golpe",
+     117
+    ]
+   ],
+   "que": "Por debajo: el rodillo"
+  },
+  {
+   "nombre": "peina",
+   "palabra": 118,
+   "spec": {
+    "modo": "peina"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "whoosh",
+     [
+      118,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "garabato",
+     119,
+     -8
+    ]
+   ],
+   "que": "El rodillo peina la alfombra"
+  },
+  {
+   "nombre": "lanza",
+   "palabra": 122,
+   "spec": {
+    "modo": "lanza"
+   },
+   "ev": {
+    "a": 128
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      122,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     128
+    ]
+   ],
+   "que": "Despega el pelo y lo lanza hacia dentro"
+  },
+  {
+   "nombre": "cerdas",
+   "palabra": 130,
+   "spec": {
+    "modo": "cerdas"
+   },
+   "ev": {
+    "a": 133,
+    "en": 137
+   },
+   "efectos": [
+    [
+     "golpe",
+     134
+    ],
+    [
+     "garabato",
+     139,
+     -8
+    ]
+   ],
+   "que": "El pelo largo se enrolla en las cerdas"
+  },
+  {
+   "nombre": "ovillo",
+   "palabra": 140,
+   "spec": {
+    "modo": "ovillo"
+   },
+   "ev": {
+    "a": 146
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      140,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "boing",
+     147,
+     -5
+    ]
+   ],
+   "que": "Crece hasta parecer un ovillo"
+  },
+  {
+   "nombre": "apenas",
+   "palabra": 148,
+   "spec": {
+    "modo": "apenas"
+   },
+   "ev": {
+    "a": 149
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      148,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "error",
+     150,
+     -8
+    ]
+   ],
+   "que": "Las cerdas no llegan al suelo"
+  },
+  {
+   "nombre": "goma",
+   "palabra": 153,
+   "spec": {
+    "modo": "goma"
+   },
+   "ev": {
+    "a": 155
+   },
+   "efectos": [
+    [
+     "golpe",
+     155
+    ]
+   ],
+   "que": "El rodillo de goma, casi limpio"
+  },
+  {
+   "nombre": "ninguno",
+   "palabra": 159,
+   "spec": {
+    "modo": "ninguno"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "whoosh",
+     [
+      159,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "tic",
+     162,
+     -4
+    ]
+   ],
+   "que": "Los dos, con pelos"
+  },
+  {
+   "nombre": "comparan",
+   "palabra": 165,
+   "spec": {
+    "modo": "comparan"
+   },
+   "ev": {
+    "a": 170,
+    "b": 175
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      165,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     170
+    ],
+    [
+     "pop",
+     175
+    ],
+    [
+     "acierto",
+     177,
+     -5
+    ]
+   ],
+   "que": "Dos robots: uno deja pelos y el otro no"
+  },
+  {
+   "nombre": "vuelta",
+   "palabra": 178,
+   "spec": {
+    "modo": "vuelta"
+   },
+   "ev": {
+    "a": 182
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      178,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "cajon",
+     184,
+     -5
+    ]
+   ],
+   "que": "Le da la vuelta al robot"
+  },
+  {
+   "nombre": "mira",
+   "palabra": 185,
+   "spec": {
+    "modo": "mira"
+   },
+   "ev": {
+    "a": 187
+   },
+   "efectos": [
+    [
+     "brillo",
+     187,
+     -3
+    ]
+   ],
+   "que": "El cepillo, marcado"
+  },
+  {
+   "nombre": "quita",
+   "palabra": 192,
+   "spec": {
+    "modo": "quita"
+   },
+   "ev": {
+    "a": 197,
+    "b": 202
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      192,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "tic",
+     198,
+     -3
+    ],
+    [
+     "tic",
+     200,
+     -3
+    ],
+    [
+     "acierto",
+     203,
+     -3
+    ]
+   ],
+   "que": "Unas tijeras quitan los pelos"
+  },
+  {
+   "nombre": "final",
+   "palabra": 204,
+   "spec": {
+    "modo": "final"
+   },
+   "ev": {
+    "url": 207,
+    "bio": 210
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      204,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "brillo",
+     207,
+     -4
+    ],
+    [
+     "pop",
+     210
+    ]
+   ],
+   "que": "Robot cerrado y la web arriba"
+  }
+ ]
+}

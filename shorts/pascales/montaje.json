@@ -1,0 +1,104 @@
+{
+ "planos": [
+  {
+   "clip": "planos/01-gancho.mp4",
+   "palabra": 0
+  },
+  {
+   "clip": "planos/02-huracan.mp4",
+   "palabra": 15
+  },
+  {
+   "clip": "planos/03-pajita.mp4",
+   "palabra": 21
+  },
+  {
+   "clip": "planos/04-medir.mp4",
+   "palabra": 34
+  },
+  {
+   "clip": "planos/05-nopasa.mp4",
+   "palabra": 47
+  },
+  {
+   "clip": "planos/06-casa.mp4",
+   "palabra": 59
+  },
+  {
+   "clip": "planos/07-escapa.mp4",
+   "palabra": 72
+  },
+  {
+   "clip": "planos/08-abre.mp4",
+   "palabra": 80
+  },
+  {
+   "clip": "planos/09-motor.mp4",
+   "palabra": 84
+  },
+  {
+   "clip": "planos/10-filtro.mp4",
+   "palabra": 89
+  },
+  {
+   "clip": "planos/11-nariz.mp4",
+   "palabra": 102
+  },
+  {
+   "clip": "planos/12-rodillo.mp4",
+   "palabra": 109
+  },
+  {
+   "clip": "planos/13-peina.mp4",
+   "palabra": 118
+  },
+  {
+   "clip": "planos/14-lanza.mp4",
+   "palabra": 122
+  },
+  {
+   "clip": "planos/15-cerdas.mp4",
+   "palabra": 130
+  },
+  {
+   "clip": "planos/16-ovillo.mp4",
+   "palabra": 140
+  },
+  {
+   "clip": "planos/17-apenas.mp4",
+   "palabra": 148
+  },
+  {
+   "clip": "planos/18-goma.mp4",
+   "palabra": 153
+  },
+  {
+   "clip": "planos/19-ninguno.mp4",
+   "palabra": 159
+  },
+  {
+   "clip": "planos/20-comparan.mp4",
+   "palabra": 165
+  },
+  {
+   "clip": "planos/21-vuelta.mp4",
+   "palabra": 178
+  },
+  {
+   "clip": "planos/22-mira.mp4",
+   "palabra": 185
+  },
+  {
+   "clip": "planos/23-quita.mp4",
+   "palabra": 192
+  },
+  {
+   "clip": "planos/24-final.mp4",
+   "palabra": 204
+  }
+ ],
+ "subtitulos": {
+  "y": 0.7,
+  "tam": 112
+ }
+}
