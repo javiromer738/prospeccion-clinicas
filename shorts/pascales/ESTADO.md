@@ -1,4 +1,4 @@
 # pascales
 - Guion aprobado (30-12-2026). Voz hecha: una locución de Cartesia gastada.
-- 24 planos en `planos/` (`hacer_plan.py` → `plan.json`; plantilla `robot.html`). Fotos en `fotos/`, a la espera del OK.
-- Falta: render de los planos, `corto.py`, `mezcla.py`, `repaso.py`, `publicar.txt` y `entregar.py`.
+- 24 planos renderizados, máster montado y repasado (0 avisos). Entrega en `entrega/`.
+- Falta: OK del vídeo y publicarlo en TikTok e Instagram con Zernio (YouTube, a mano).
