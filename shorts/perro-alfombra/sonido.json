@@ -1,0 +1,239 @@
+{
+ "musica": {
+  "archivo": "audio/musica.wav",
+  "db": -2,
+  "entrada": 0.1,
+  "salida": 0.8
+ },
+ "efectos": [
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 0
+  },
+  {
+   "archivo": "audio/efectos/boing.wav",
+   "palabra": 9,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/ding.wav",
+   "palabra": 10,
+   "antes": -0.1,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efectos/golpe.wav",
+   "palabra": 17,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 27,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/garabato.wav",
+   "palabra": 31,
+   "db": -8
+  },
+  {
+   "archivo": "audio/efectos/ding.wav",
+   "palabra": 37,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 40
+  },
+  {
+   "archivo": "audio/efectos/subida.wav",
+   "palabra": 44,
+   "db": -9
+  },
+  {
+   "archivo": "audio/efectos/acierto.wav",
+   "palabra": 48,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 53,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 57
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 60
+  },
+  {
+   "archivo": "audio/efectos/tic.wav",
+   "palabra": 63,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 66,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/golpe.wav",
+   "palabra": 70
+  },
+  {
+   "archivo": "audio/efectos/golpe.wav",
+   "palabra": 79
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 82
+  },
+  {
+   "archivo": "audio/efectos/error.wav",
+   "palabra": 90,
+   "db": -8
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 91,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/brillo.wav",
+   "palabra": 97,
+   "db": -3
+  },
+  {
+   "archivo": "audio/efectos/tic.wav",
+   "palabra": 101
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 104
+  },
+  {
+   "archivo": "audio/efectos/ding.wav",
+   "palabra": 110,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/ding.wav",
+   "palabra": 111,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/ding.wav",
+   "palabra": 112,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/tic.wav",
+   "palabra": 115
+  },
+  {
+   "archivo": "audio/efectos/tic.wav",
+   "palabra": 116
+  },
+  {
+   "archivo": "audio/efectos/tic.wav",
+   "palabra": 119
+  },
+  {
+   "archivo": "audio/efectos/acierto.wav",
+   "palabra": 122,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/boing.wav",
+   "palabra": 124,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 125,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 129
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 132
+  },
+  {
+   "archivo": "audio/efectos/golpe.wav",
+   "palabra": 136,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/error.wav",
+   "palabra": 142,
+   "db": -7
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 143,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 149
+  },
+  {
+   "archivo": "audio/efectos/brillo.wav",
+   "palabra": 150,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 156,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/cajon.wav",
+   "palabra": 161,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/acierto.wav",
+   "palabra": 163,
+   "db": -5
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 167,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/campana.wav",
+   "palabra": 171,
+   "db": -8
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 172,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/brillo.wav",
+   "palabra": 175,
+   "db": -4
+  },
+  {
+   "archivo": "audio/efectos/pop.wav",
+   "palabra": 178
+  }
+ ]
+}

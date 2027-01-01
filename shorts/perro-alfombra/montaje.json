@@ -1,0 +1,92 @@
+{
+ "planos": [
+  {
+   "clip": "planos/01-gancho.mp4",
+   "palabra": 0
+  },
+  {
+   "clip": "planos/02-movil.mp4",
+   "palabra": 10
+  },
+  {
+   "clip": "planos/03-perro.mp4",
+   "palabra": 15
+  },
+  {
+   "clip": "planos/04-mira.mp4",
+   "palabra": 27
+  },
+  {
+   "clip": "planos/05-aviso.mp4",
+   "palabra": 34
+  },
+  {
+   "clip": "planos/06-visitas.mp4",
+   "palabra": 42
+  },
+  {
+   "clip": "planos/07-pregunta.mp4",
+   "palabra": 53
+  },
+  {
+   "clip": "planos/08-nove.mp4",
+   "palabra": 61
+  },
+  {
+   "clip": "planos/09-laser.mp4",
+   "palabra": 66
+  },
+  {
+   "clip": "planos/10-calcetin.mp4",
+   "palabra": 76
+  },
+  {
+   "clip": "planos/11-camara.mp4",
+   "palabra": 91
+  },
+  {
+   "clip": "planos/12-compara.mp4",
+   "palabra": 99
+  },
+  {
+   "clip": "planos/13-objetos.mp4",
+   "palabra": 110
+  },
+  {
+   "clip": "planos/14-plano.mp4",
+   "palabra": 113
+  },
+  {
+   "clip": "planos/15-alfombra.mp4",
+   "palabra": 122
+  },
+  {
+   "clip": "planos/16-no.mp4",
+   "palabra": 125
+  },
+  {
+   "clip": "planos/17-empuja.mp4",
+   "palabra": 130
+  },
+  {
+   "clip": "planos/18-esquiva.mp4",
+   "palabra": 143
+  },
+  {
+   "clip": "planos/19-recoge.mp4",
+   "palabra": 156
+  },
+  {
+   "clip": "planos/20-duerme.mp4",
+   "palabra": 167
+  },
+  {
+   "clip": "planos/21-final.mp4",
+   "palabra": 172
+  }
+ ],
+ "subtitulos": {
+  "y": 0.7,
+  "tam": 112
+ }
+}

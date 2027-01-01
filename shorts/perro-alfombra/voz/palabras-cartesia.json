@@ -1,0 +1,912 @@
+[
+ {
+  "texto": "Un",
+  "ini": 0.11740756,
+  "fin": 0.2
+ },
+ {
+  "texto": "robot",
+  "ini": 0.2,
+  "fin": 0.44
+ },
+ {
+  "texto": "aspirador",
+  "ini": 0.44000012,
+  "fin": 1
+ },
+ {
+  "texto": "confundió",
+  "ini": 1.0000001,
+  "fin": 1.48
+ },
+ {
+  "texto": "a",
+  "ini": 1.48,
+  "fin": 1.56
+ },
+ {
+  "texto": "un",
+  "ini": 1.56,
+  "fin": 1.64
+ },
+ {
+  "texto": "perro",
+  "ini": 1.64,
+  "fin": 1.88
+ },
+ {
+  "texto": "con",
+  "ini": 1.88,
+  "fin": 2.04
+ },
+ {
+  "texto": "una",
+  "ini": 2.04,
+  "fin": 2.2
+ },
+ {
+  "texto": "alfombra.",
+  "ini": 2.2,
+  "fin": 2.68
+ },
+ {
+  "texto": "Y",
+  "ini": 3.0471268,
+  "fin": 3.16
+ },
+ {
+  "texto": "preguntó",
+  "ini": 3.16,
+  "fin": 3.56
+ },
+ {
+  "texto": "si",
+  "ini": 3.56,
+  "fin": 3.64
+ },
+ {
+  "texto": "la",
+  "ini": 3.64,
+  "fin": 3.72
+ },
+ {
+  "texto": "limpiaba.",
+  "ini": 3.72,
+  "fin": 4.28
+ },
+ {
+  "texto": "Pasó",
+  "ini": 4.7280364,
+  "fin": 5.08
+ },
+ {
+  "texto": "de",
+  "ini": 5.08,
+  "fin": 5.16
+ },
+ {
+  "texto": "verdad.",
+  "ini": 5.16,
+  "fin": 5.4
+ },
+ {
+  "texto": "El",
+  "ini": 5.947694,
+  "fin": 6.04
+ },
+ {
+  "texto": "perro",
+  "ini": 6.04,
+  "fin": 6.28
+ },
+ {
+  "texto": "estaba",
+  "ini": 6.28,
+  "fin": 6.52
+ },
+ {
+  "texto": "tumbado",
+  "ini": 6.52,
+  "fin": 6.92
+ },
+ {
+  "texto": "en",
+  "ini": 6.92,
+  "fin": 7
+ },
+ {
+  "texto": "el",
+  "ini": 7,
+  "fin": 7.08
+ },
+ {
+  "texto": "baño,",
+  "ini": 7.08,
+  "fin": 7.48
+ },
+ {
+  "texto": "tan",
+  "ini": 7.634538,
+  "fin": 7.8
+ },
+ {
+  "texto": "tranquilo.",
+  "ini": 7.8000035,
+  "fin": 8.44
+ },
+ {
+  "texto": "El",
+  "ini": 9.000244,
+  "fin": 9.16
+ },
+ {
+  "texto": "robot",
+  "ini": 9.16,
+  "fin": 9.4
+ },
+ {
+  "texto": "lo",
+  "ini": 9.4,
+  "fin": 9.56
+ },
+ {
+  "texto": "vio,",
+  "ini": 9.56,
+  "fin": 10.04
+ },
+ {
+  "texto": "dibujó",
+  "ini": 10.120492,
+  "fin": 10.44
+ },
+ {
+  "texto": "su",
+  "ini": 10.44,
+  "fin": 10.6
+ },
+ {
+  "texto": "silueta",
+  "ini": 10.6,
+  "fin": 11.08
+ },
+ {
+  "texto": "y",
+  "ini": 11.080475,
+  "fin": 11.24
+ },
+ {
+  "texto": "avisó",
+  "ini": 11.24,
+  "fin": 11.48
+ },
+ {
+  "texto": "al",
+  "ini": 11.48,
+  "fin": 11.64
+ },
+ {
+  "texto": "móvil:",
+  "ini": 11.64,
+  "fin": 12.04
+ },
+ {
+  "texto": "hay",
+  "ini": 12.509101,
+  "fin": 12.68
+ },
+ {
+  "texto": "una",
+  "ini": 12.68,
+  "fin": 12.84
+ },
+ {
+  "texto": "alfombra",
+  "ini": 12.84,
+  "fin": 13.16
+ },
+ {
+  "texto": "nueva.",
+  "ini": 13.16,
+  "fin": 13.64
+ },
+ {
+  "texto": "El",
+  "ini": 14.279172,
+  "fin": 14.44
+ },
+ {
+  "texto": "vídeo",
+  "ini": 14.44,
+  "fin": 14.68
+ },
+ {
+  "texto": "pasó",
+  "ini": 14.68,
+  "fin": 14.92
+ },
+ {
+  "texto": "de",
+  "ini": 14.92,
+  "fin": 15.08
+ },
+ {
+  "texto": "tres",
+  "ini": 15.088727,
+  "fin": 15.4
+ },
+ {
+  "texto": "millones",
+  "ini": 15.400001,
+  "fin": 15.88
+ },
+ {
+  "texto": "de",
+  "ini": 15.88,
+  "fin": 15.96
+ },
+ {
+  "texto": "visitas",
+  "ini": 15.96,
+  "fin": 16.36
+ },
+ {
+  "texto": "en",
+  "ini": 16.36,
+  "fin": 16.52
+ },
+ {
+  "texto": "dos",
+  "ini": 16.52,
+  "fin": 16.76
+ },
+ {
+  "texto": "días.",
+  "ini": 16.76,
+  "fin": 17.24
+ },
+ {
+  "texto": "Pero",
+  "ini": 18.086342,
+  "fin": 18.44
+ },
+ {
+  "texto": "¿cómo",
+  "ini": 18.512566,
+  "fin": 18.76
+ },
+ {
+  "texto": "confunde",
+  "ini": 18.76,
+  "fin": 19.16
+ },
+ {
+  "texto": "un",
+  "ini": 19.16,
+  "fin": 19.24
+ },
+ {
+  "texto": "perro",
+  "ini": 19.24,
+  "fin": 19.56
+ },
+ {
+  "texto": "con",
+  "ini": 19.56,
+  "fin": 19.72
+ },
+ {
+  "texto": "una",
+  "ini": 19.72,
+  "fin": 19.88
+ },
+ {
+  "texto": "alfombra?",
+  "ini": 19.88,
+  "fin": 20.36
+ },
+ {
+  "texto": "Porque",
+  "ini": 20.923832,
+  "fin": 21.16
+ },
+ {
+  "texto": "no",
+  "ini": 21.16,
+  "fin": 21.24
+ },
+ {
+  "texto": "ve",
+  "ini": 21.24,
+  "fin": 21.32
+ },
+ {
+  "texto": "como",
+  "ini": 21.32,
+  "fin": 21.56
+ },
+ {
+  "texto": "tú.",
+  "ini": 21.56,
+  "fin": 21.8
+ },
+ {
+  "texto": "Muchos",
+  "ini": 22.034433,
+  "fin": 22.36
+ },
+ {
+  "texto": "robots",
+  "ini": 22.36,
+  "fin": 22.68
+ },
+ {
+  "texto": "llevan",
+  "ini": 22.68,
+  "fin": 23
+ },
+ {
+  "texto": "un",
+  "ini": 23,
+  "fin": 23.08
+ },
+ {
+  "texto": "láser",
+  "ini": 23.08,
+  "fin": 23.32
+ },
+ {
+  "texto": "arriba,",
+  "ini": 23.32,
+  "fin": 23.88
+ },
+ {
+  "texto": "que",
+  "ini": 23.963984,
+  "fin": 24.12
+ },
+ {
+  "texto": "dibuja",
+  "ini": 24.12,
+  "fin": 24.36
+ },
+ {
+  "texto": "las",
+  "ini": 24.36,
+  "fin": 24.52
+ },
+ {
+  "texto": "paredes.",
+  "ini": 24.52,
+  "fin": 25.08
+ },
+ {
+  "texto": "Pero",
+  "ini": 25.80099,
+  "fin": 26.04
+ },
+ {
+  "texto": "el",
+  "ini": 26.04,
+  "fin": 26.12
+ },
+ {
+  "texto": "láser",
+  "ini": 26.12,
+  "fin": 26.36
+ },
+ {
+  "texto": "va",
+  "ini": 26.36,
+  "fin": 26.6
+ },
+ {
+  "texto": "alto.",
+  "ini": 26.6,
+  "fin": 27
+ },
+ {
+  "texto": "Un",
+  "ini": 27.544937,
+  "fin": 27.72
+ },
+ {
+  "texto": "calcetín",
+  "ini": 27.72,
+  "fin": 28.12
+ },
+ {
+  "texto": "queda",
+  "ini": 28.12,
+  "fin": 28.36
+ },
+ {
+  "texto": "por",
+  "ini": 28.36,
+  "fin": 28.52
+ },
+ {
+  "texto": "debajo,",
+  "ini": 28.52,
+  "fin": 29.08
+ },
+ {
+  "texto": "y",
+  "ini": 29.211407,
+  "fin": 29.32
+ },
+ {
+  "texto": "se",
+  "ini": 29.32,
+  "fin": 29.48
+ },
+ {
+  "texto": "le",
+  "ini": 29.48,
+  "fin": 29.56
+ },
+ {
+  "texto": "puede",
+  "ini": 29.56,
+  "fin": 29.72
+ },
+ {
+  "texto": "escapar.",
+  "ini": 29.72,
+  "fin": 30.12
+ },
+ {
+  "texto": "Por",
+  "ini": 30.822868,
+  "fin": 31
+ },
+ {
+  "texto": "eso,",
+  "ini": 31,
+  "fin": 31.4
+ },
+ {
+  "texto": "algunos",
+  "ini": 31.480295,
+  "fin": 31.88
+ },
+ {
+  "texto": "llevan",
+  "ini": 31.88,
+  "fin": 32.04
+ },
+ {
+  "texto": "también",
+  "ini": 32.04,
+  "fin": 32.36
+ },
+ {
+  "texto": "una",
+  "ini": 32.36,
+  "fin": 32.52
+ },
+ {
+  "texto": "cámara",
+  "ini": 32.52,
+  "fin": 32.92
+ },
+ {
+  "texto": "delante.",
+  "ini": 32.92,
+  "fin": 33.4
+ },
+ {
+  "texto": "Hace",
+  "ini": 34.24071,
+  "fin": 34.44
+ },
+ {
+  "texto": "una",
+  "ini": 34.44,
+  "fin": 34.52
+ },
+ {
+  "texto": "foto",
+  "ini": 34.52,
+  "fin": 34.92
+ },
+ {
+  "texto": "y",
+  "ini": 34.92,
+  "fin": 35
+ },
+ {
+  "texto": "la",
+  "ini": 35,
+  "fin": 35.16
+ },
+ {
+  "texto": "compara",
+  "ini": 35.16,
+  "fin": 35.56
+ },
+ {
+  "texto": "con",
+  "ini": 35.56,
+  "fin": 35.72
+ },
+ {
+  "texto": "lo",
+  "ini": 35.72,
+  "fin": 35.8
+ },
+ {
+  "texto": "que",
+  "ini": 35.8,
+  "fin": 35.88
+ },
+ {
+  "texto": "ya",
+  "ini": 35.88,
+  "fin": 36.04
+ },
+ {
+  "texto": "conoce.",
+  "ini": 36.04,
+  "fin": 36.44
+ },
+ {
+  "texto": "Zapatilla.",
+  "ini": 37.105843,
+  "fin": 37.96
+ },
+ {
+  "texto": "Cable.",
+  "ini": 38.554314,
+  "fin": 39.16
+ },
+ {
+  "texto": "Calcetín.",
+  "ini": 39.587414,
+  "fin": 40.44
+ },
+ {
+  "texto": "¿Y",
+  "ini": 41.152027,
+  "fin": 41.24
+ },
+ {
+  "texto": "algo",
+  "ini": 41.24,
+  "fin": 41.48
+ },
+ {
+  "texto": "plano,",
+  "ini": 41.48,
+  "fin": 41.96
+ },
+ {
+  "texto": "peludo",
+  "ini": 42.078255,
+  "fin": 42.52
+ },
+ {
+  "texto": "y",
+  "ini": 42.52,
+  "fin": 42.6
+ },
+ {
+  "texto": "que",
+  "ini": 42.6,
+  "fin": 42.68
+ },
+ {
+  "texto": "no",
+  "ini": 42.68,
+  "fin": 42.84
+ },
+ {
+  "texto": "se",
+  "ini": 42.84,
+  "fin": 42.92
+ },
+ {
+  "texto": "mueve?",
+  "ini": 42.92,
+  "fin": 43.24
+ },
+ {
+  "texto": "Alfombra.",
+  "ini": 43.97214,
+  "fin": 44.52
+ },
+ {
+  "texto": "Bueno,",
+  "ini": 45.02387,
+  "fin": 45.32
+ },
+ {
+  "texto": "casi.",
+  "ini": 45.477802,
+  "fin": 45.88
+ },
+ {
+  "texto": "Y",
+  "ini": 46.511887,
+  "fin": 46.68
+ },
+ {
+  "texto": "ese,",
+  "ini": 46.68,
+  "fin": 47
+ },
+ {
+  "texto": "al",
+  "ini": 47.12564,
+  "fin": 47.24
+ },
+ {
+  "texto": "menos,",
+  "ini": 47.24,
+  "fin": 47.72
+ },
+ {
+  "texto": "preguntó.",
+  "ini": 47.927273,
+  "fin": 48.44
+ },
+ {
+  "texto": "El",
+  "ini": 48.825695,
+  "fin": 49
+ },
+ {
+  "texto": "que",
+  "ini": 49,
+  "fin": 49.08
+ },
+ {
+  "texto": "no",
+  "ini": 49.08,
+  "fin": 49.24
+ },
+ {
+  "texto": "lleva",
+  "ini": 49.24,
+  "fin": 49.4
+ },
+ {
+  "texto": "cámara",
+  "ini": 49.4,
+  "fin": 49.72
+ },
+ {
+  "texto": "puede",
+  "ini": 49.72001,
+  "fin": 49.96
+ },
+ {
+  "texto": "empujar",
+  "ini": 49.96,
+  "fin": 50.36
+ },
+ {
+  "texto": "la",
+  "ini": 50.36,
+  "fin": 50.44
+ },
+ {
+  "texto": "zapatilla",
+  "ini": 50.44,
+  "fin": 51.16
+ },
+ {
+  "texto": "o",
+  "ini": 51.16,
+  "fin": 51.32
+ },
+ {
+  "texto": "tragarse",
+  "ini": 51.32,
+  "fin": 51.72
+ },
+ {
+  "texto": "el",
+  "ini": 51.72,
+  "fin": 51.8
+ },
+ {
+  "texto": "cable.",
+  "ini": 51.8,
+  "fin": 52.2
+ },
+ {
+  "texto": "Antes",
+  "ini": 52.755062,
+  "fin": 53
+ },
+ {
+  "texto": "de",
+  "ini": 53,
+  "fin": 53.08
+ },
+ {
+  "texto": "comprar",
+  "ini": 53.08,
+  "fin": 53.4
+ },
+ {
+  "texto": "uno,",
+  "ini": 53.4,
+  "fin": 53.8
+ },
+ {
+  "texto": "mira",
+  "ini": 54.0393,
+  "fin": 54.28
+ },
+ {
+  "texto": "si",
+  "ini": 54.28,
+  "fin": 54.44
+ },
+ {
+  "texto": "esquiva",
+  "ini": 54.44,
+  "fin": 54.76
+ },
+ {
+  "texto": "objetos,",
+  "ini": 54.76,
+  "fin": 55.32
+ },
+ {
+  "texto": "no",
+  "ini": 55.40076,
+  "fin": 55.56
+ },
+ {
+  "texto": "solo",
+  "ini": 55.56,
+  "fin": 55.8
+ },
+ {
+  "texto": "si",
+  "ini": 55.8,
+  "fin": 55.96
+ },
+ {
+  "texto": "hace",
+  "ini": 55.96,
+  "fin": 56.12
+ },
+ {
+  "texto": "mapas.",
+  "ini": 56.12,
+  "fin": 56.6
+ },
+ {
+  "texto": "Y",
+  "ini": 57.012886,
+  "fin": 57.16
+ },
+ {
+  "texto": "si",
+  "ini": 57.16,
+  "fin": 57.32
+ },
+ {
+  "texto": "ya",
+  "ini": 57.32,
+  "fin": 57.4
+ },
+ {
+  "texto": "tienes",
+  "ini": 57.4,
+  "fin": 57.72
+ },
+ {
+  "texto": "uno,",
+  "ini": 57.72,
+  "fin": 58.04
+ },
+ {
+  "texto": "recoge",
+  "ini": 58.28433,
+  "fin": 58.68
+ },
+ {
+  "texto": "los",
+  "ini": 58.68,
+  "fin": 58.84
+ },
+ {
+  "texto": "cables",
+  "ini": 58.84,
+  "fin": 59.24
+ },
+ {
+  "texto": "antes",
+  "ini": 59.24,
+  "fin": 59.48
+ },
+ {
+  "texto": "de",
+  "ini": 59.48,
+  "fin": 59.56
+ },
+ {
+  "texto": "encenderlo.",
+  "ini": 59.56,
+  "fin": 60.2
+ },
+ {
+  "texto": "Y",
+  "ini": 60.575764,
+  "fin": 60.68
+ },
+ {
+  "texto": "al",
+  "ini": 60.68,
+  "fin": 60.76
+ },
+ {
+  "texto": "perro,",
+  "ini": 60.76,
+  "fin": 61.24
+ },
+ {
+  "texto": "déjalo",
+  "ini": 61.332943,
+  "fin": 61.72
+ },
+ {
+  "texto": "dormir.",
+  "ini": 61.72,
+  "fin": 62.04
+ },
+ {
+  "texto": "Los",
+  "ini": 62.51954,
+  "fin": 62.68
+ },
+ {
+  "texto": "comparamos",
+  "ini": 62.68,
+  "fin": 63.16
+ },
+ {
+  "texto": "en",
+  "ini": 63.16,
+  "fin": 63.48
+ },
+ {
+  "texto": "casaslimpias",
+  "ini": 63.480114,
+  "fin": 64.36
+ },
+ {
+  "texto": "punto",
+  "ini": 64.36,
+  "fin": 64.68
+ },
+ {
+  "texto": "store.",
+  "ini": 64.68,
+  "fin": 65.08
+ },
+ {
+  "texto": "Enlace",
+  "ini": 65.3924,
+  "fin": 65.8
+ },
+ {
+  "texto": "en",
+  "ini": 65.8,
+  "fin": 65.88
+ },
+ {
+  "texto": "la",
+  "ini": 65.88,
+  "fin": 66.04
+ },
+ {
+  "texto": "bio.",
+  "ini": 66.04,
+  "fin": 66.36
+ }
+]

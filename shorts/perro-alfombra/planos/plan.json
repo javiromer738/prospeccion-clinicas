@@ -1,0 +1,547 @@
+{
+ "plantilla": "robot.html",
+ "comun": {
+  "accent": "#0EA5FF",
+  "labels": [
+   [
+    "Robot",
+    ""
+   ]
+  ],
+  "title": "",
+  "subtitle": "",
+  "tam": "movil"
+ },
+ "subtitulos": {
+  "y": 0.7,
+  "tam": 112
+ },
+ "musica": {
+  "archivo": "audio/musica.wav",
+  "db": -2,
+  "entrada": 0.1,
+  "salida": 0.8
+ },
+ "planos": [
+  {
+   "nombre": "gancho",
+   "palabra": 0,
+   "spec": {
+    "modo": "gancho"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "pop",
+     0
+    ],
+    [
+     "boing",
+     9,
+     -5
+    ]
+   ],
+   "que": "El robot se para delante de un perro tumbado en el baño"
+  },
+  {
+   "nombre": "movil",
+   "palabra": 10,
+   "spec": {
+    "modo": "movil"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "ding",
+     [
+      10,
+      0.1
+     ],
+     -3
+    ]
+   ],
+   "que": "El móvil pregunta si limpia la alfombra"
+  },
+  {
+   "nombre": "perro",
+   "palabra": 15,
+   "spec": {
+    "modo": "perro"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "golpe",
+     17,
+     -4
+    ]
+   ],
+   "que": "El perro, dormido"
+  },
+  {
+   "nombre": "mira",
+   "palabra": 27,
+   "spec": {
+    "modo": "mira"
+   },
+   "ev": {
+    "a": 31,
+    "b": 34
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      27,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "garabato",
+     31,
+     -8
+    ]
+   ],
+   "que": "La cámara lo mira y dibuja su silueta"
+  },
+  {
+   "nombre": "aviso",
+   "palabra": 34,
+   "spec": {
+    "modo": "aviso"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "ding",
+     37,
+     -4
+    ],
+    [
+     "pop",
+     40
+    ]
+   ],
+   "que": "El aviso llega al móvil"
+  },
+  {
+   "nombre": "visitas",
+   "palabra": 42,
+   "spec": {
+    "modo": "visitas"
+   },
+   "ev": {
+    "a": 48
+   },
+   "efectos": [
+    [
+     "subida",
+     44,
+     -9
+    ],
+    [
+     "acierto",
+     48,
+     -5
+    ]
+   ],
+   "que": "El contador sube a tres millones"
+  },
+  {
+   "nombre": "pregunta",
+   "palabra": 53,
+   "spec": {
+    "modo": "pregunta"
+   },
+   "ev": {
+    "a": 57,
+    "b": 60
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      53,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     57
+    ],
+    [
+     "pop",
+     60
+    ]
+   ],
+   "que": "Un perro y una alfombra, lado a lado"
+  },
+  {
+   "nombre": "nove",
+   "palabra": 61,
+   "spec": {
+    "modo": "nove"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "tic",
+     63,
+     -3
+    ]
+   ],
+   "que": "La cámara del robot, de frente"
+  },
+  {
+   "nombre": "laser",
+   "palabra": 66,
+   "spec": {
+    "modo": "laser"
+   },
+   "ev": {
+    "a": 70
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      66,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "golpe",
+     70
+    ]
+   ],
+   "que": "El láser de la torreta gira"
+  },
+  {
+   "nombre": "calcetin",
+   "palabra": 76,
+   "spec": {
+    "modo": "calcetin"
+   },
+   "ev": {
+    "a": 79,
+    "b": 82,
+    "c": 87
+   },
+   "efectos": [
+    [
+     "golpe",
+     79
+    ],
+    [
+     "pop",
+     82
+    ],
+    [
+     "error",
+     90,
+     -8
+    ]
+   ],
+   "que": "El láser pasa por encima de un calcetín"
+  },
+  {
+   "nombre": "camara",
+   "palabra": 91,
+   "spec": {
+    "modo": "camara"
+   },
+   "ev": {
+    "a": 97
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      91,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "brillo",
+     97,
+     -3
+    ]
+   ],
+   "que": "Un robot con cámara delante"
+  },
+  {
+   "nombre": "compara",
+   "palabra": 99,
+   "spec": {
+    "modo": "compara"
+   },
+   "ev": {
+    "a": 104
+   },
+   "efectos": [
+    [
+     "tic",
+     101
+    ],
+    [
+     "pop",
+     104
+    ]
+   ],
+   "que": "La foto de un calcetín y la pregunta"
+  },
+  {
+   "nombre": "objetos",
+   "palabra": 110,
+   "spec": {
+    "modo": "objetos"
+   },
+   "ev": {
+    "a": 110,
+    "b": 111,
+    "c": 112
+   },
+   "efectos": [
+    [
+     "ding",
+     110,
+     -5
+    ],
+    [
+     "ding",
+     111,
+     -5
+    ],
+    [
+     "ding",
+     112,
+     -5
+    ]
+   ],
+   "que": "Reconoce la zapatilla, el cable y el calcetín"
+  },
+  {
+   "nombre": "plano",
+   "palabra": 113,
+   "spec": {
+    "modo": "plano"
+   },
+   "ev": {
+    "a": 115,
+    "b": 116,
+    "c": 119
+   },
+   "efectos": [
+    [
+     "tic",
+     115
+    ],
+    [
+     "tic",
+     116
+    ],
+    [
+     "tic",
+     119
+    ]
+   ],
+   "que": "El perro, encuadrado: plano, peludo, quieto"
+  },
+  {
+   "nombre": "alfombra",
+   "palabra": 122,
+   "spec": {
+    "modo": "alfombra"
+   },
+   "ev": {
+    "a": 122,
+    "b": 124
+   },
+   "efectos": [
+    [
+     "acierto",
+     122,
+     -5
+    ],
+    [
+     "boing",
+     124,
+     -4
+    ]
+   ],
+   "que": "Alfombra. El perro levanta la cabeza"
+  },
+  {
+   "nombre": "no",
+   "palabra": 125,
+   "spec": {
+    "modo": "no"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "whoosh",
+     [
+      125,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     129
+    ]
+   ],
+   "que": "El móvil: no, gracias"
+  },
+  {
+   "nombre": "empuja",
+   "palabra": 130,
+   "spec": {
+    "modo": "empuja"
+   },
+   "ev": {
+    "a": 132,
+    "b": 140
+   },
+   "efectos": [
+    [
+     "pop",
+     132
+    ],
+    [
+     "golpe",
+     136,
+     -4
+    ],
+    [
+     "error",
+     142,
+     -7
+    ]
+   ],
+   "que": "Un robot sin cámara empuja la zapatilla y se lía con el cable"
+  },
+  {
+   "nombre": "esquiva",
+   "palabra": 143,
+   "spec": {
+    "modo": "esquiva"
+   },
+   "ev": {
+    "a": 149
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      143,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     149
+    ],
+    [
+     "brillo",
+     150,
+     -5
+    ]
+   ],
+   "que": "El robot rodea los objetos"
+  },
+  {
+   "nombre": "recoge",
+   "palabra": 156,
+   "spec": {
+    "modo": "recoge"
+   },
+   "ev": {
+    "a": 161,
+    "b": 163
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      156,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "cajon",
+     161,
+     -5
+    ],
+    [
+     "acierto",
+     163,
+     -5
+    ]
+   ],
+   "que": "Los cables se recogen solos"
+  },
+  {
+   "nombre": "duerme",
+   "palabra": 167,
+   "spec": {
+    "modo": "duerme"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "whoosh",
+     [
+      167,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "campana",
+     171,
+     -8
+    ]
+   ],
+   "que": "El perro duerme y el robot lo rodea"
+  },
+  {
+   "nombre": "final",
+   "palabra": 172,
+   "spec": {
+    "modo": "final"
+   },
+   "ev": {
+    "url": 175,
+    "bio": 178
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      172,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "brillo",
+     175,
+     -4
+    ],
+    [
+     "pop",
+     178
+    ]
+   ],
+   "que": "Robot y la web arriba"
+  }
+ ]
+}
