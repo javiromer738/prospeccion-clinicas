@@ -16,6 +16,7 @@ Cada día, un short vertical de 45-59 s publicado en TikTok (`casas.limpiass`) e
 10. **Render** en segundo plano: `$H/render.sh <proyecto>` (unos 12 min). Después `$PY $K/corto.py <proyecto>`, también en segundo plano (unos 3 min): cero avisos en `renders/repaso.txt` (el de la duración no cuenta si pasa de 45 s); mira una tira de fotogramas.
 11. **Textos**: `publicar.txt` con el mismo formato que los anteriores. La línea de la tienda va justo debajo del titular y el aviso de publicidad va siempre. Luego `$PY $K/entregar.py <proyecto>`.
 12. **Programar**: `python3 $H/publicar.py <proyecto> --a-las AAAA-MM-DDT19:00` (hora de Madrid). Valida, sube el vídeo y pone las etiquetas de IA y de contenido promocional. Comprueba con `--lista` que salen las dos.
+    TikTok puede quedarse en «uploading» un buen rato (hasta 48 h según Zernio): no es un fallo y no se reenvía, saldría dos veces.
 13. Apunta la idea en «Hechos», actualiza `ESTADO.md`, commit y push a la rama.
 
 ## Reglas que no se saltan
