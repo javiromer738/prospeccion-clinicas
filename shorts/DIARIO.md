@@ -13,7 +13,7 @@ Cada día, un short vertical de 45-59 s publicado en TikTok (`casas.limpiass`) e
 8. **Planos**: copia `perro-alfombra/` como base (`planos/robot.html`, `planos/hacer_plan.py`, `.gitignore`), cambia los modos de la plantilla y ejecuta `hacer_plan.py` y `$PY $K/planos.py <proyecto>`. `pascales/` y `robot-laser/` tienen más piezas (rodillos, filtro, mapa, despiece).
    Sonido: `$PY $K/sonido.py efectos <p>/audio/efectos` y `$PY $K/sonido.py musica <p>/audio/musica.wav --dur 60 --bucle`.
 9. **Fotos**: `$H/fotos.sh <proyecto> "01 02" 0.15,0.95 6 300` y míralas todas. Nada importante dentro del recuadro amarillo (ahí van los subtítulos), nada cortado, etiquetas legibles. Corrige antes de renderizar.
-10. **Render** en segundo plano: `$H/render.sh <proyecto>` (unos 12 min). Después `$PY $K/corto.py <proyecto>`: cero avisos en `renders/repaso.txt`; mira una tira de fotogramas.
+10. **Render** en segundo plano: `$H/render.sh <proyecto>` (unos 12 min). Después `$PY $K/corto.py <proyecto>`, también en segundo plano (unos 3 min): cero avisos en `renders/repaso.txt` (el de la duración no cuenta si pasa de 45 s); mira una tira de fotogramas.
 11. **Textos**: `publicar.txt` con el mismo formato que los anteriores. La línea de la tienda va justo debajo del titular y el aviso de publicidad va siempre. Luego `$PY $K/entregar.py <proyecto>`.
 12. **Programar**: `python3 $H/publicar.py <proyecto> --a-las AAAA-MM-DDT19:00` (hora de Madrid). Valida, sube el vídeo y pone las etiquetas de IA y de contenido promocional. Comprueba con `--lista` que salen las dos.
 13. Apunta la idea en «Hechos», actualiza `ESTADO.md`, commit y push a la rama.

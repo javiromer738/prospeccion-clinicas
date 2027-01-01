@@ -1,6 +1,6 @@
 # Planos de perro-alfombra
 
-Generado por `kit/planos.py` desde `planos/plan.json` y `voz/palabras.json` (182 palabras): 21 planos, 50.17 s (1505 fotogramas), plano medio 2.39 s, 47 efectos. Si la voz cambia, se vuelve a lanzar.
+Generado por `kit/planos.py` desde `planos/plan.json` y `voz/palabras.json` (182 palabras): 21 planos, 50.17 s (1505 fotogramas), plano medio 2.39 s, 49 efectos. Si la voz cambia, se vuelve a lanzar.
 
 | NN | plano | corte (s) | dura | fotograma | voz | lo que se ve | efectos |
 |---|---|---|---|---|---|---|---|
@@ -8,12 +8,12 @@ Generado por `kit/planos.py` desde `planos/plan.json` y `voz/palabras.json` (182
 | 02 | movil | 2.53 | 1.17 | 76 | «Y preguntó si la limpiaba.» | El móvil pregunta si limpia la alfombra | ding |
 | 03 | perro | 3.70 | 3.07 | 111 | «Pasó de verdad. El perro estaba tumbado en el baño, tan tranquilo.» | El perro, dormido | golpe |
 | 04 | mira | 6.77 | 1.90 | 203 | «El robot lo vio, dibujó su silueta» | La cámara lo mira y dibuja su silueta | whoosh, garabato |
-| 05 | aviso | 8.67 | 1.93 | 260 | «y avisó al móvil: hay una alfombra nueva.» | El aviso llega al móvil | ding, pop |
+| 05 | aviso | 8.67 | 1.93 | 260 | «y avisó al móvil: hay una alfombra nueva.» | El aviso llega al móvil | whoosh, ding, pop |
 | 06 | visitas | 10.60 | 2.90 | 318 | «El vídeo pasó de tres millones de visitas en dos días.» | El contador sube a tres millones | subida, acierto |
 | 07 | pregunta | 13.50 | 2.10 | 405 | «Pero ¿cómo confunde un perro con una alfombra?» | Un perro y una alfombra, lado a lado | whoosh, pop, pop |
 | 08 | nove | 15.60 | 0.90 | 468 | «Porque no ve como tú.» | La cámara del robot, de frente | tic |
 | 09 | laser | 16.50 | 2.80 | 495 | «Muchos robots llevan un láser arriba, que dibuja las paredes.» | El láser de la torreta gira | whoosh, golpe |
-| 10 | calcetin | 19.30 | 3.60 | 579 | «Pero el láser va alto. Un calcetín queda por debajo, y se le puede escapar.» | El láser pasa por encima de un calcetín | golpe, pop, error |
+| 10 | calcetin | 19.30 | 3.60 | 579 | «Pero el láser va alto. Un calcetín queda por debajo, y se le puede escapar.» | El láser pasa por encima de un calcetín | whoosh, golpe, pop, error |
 | 11 | camara | 22.90 | 2.47 | 687 | «Por eso, algunos llevan también una cámara delante.» | Un robot con cámara delante | whoosh, brillo |
 | 12 | compara | 25.37 | 2.20 | 761 | «Hace una foto y la compara con lo que ya conoce.» | La foto de un calcetín y la pregunta | tic, pop |
 | 13 | objetos | 27.57 | 2.53 | 827 | «Zapatilla. Cable. Calcetín.» | Reconoce la zapatilla, el cable y el calcetín | ding, ding, ding |

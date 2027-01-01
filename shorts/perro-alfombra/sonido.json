@@ -38,6 +38,12 @@
    "db": -8
   },
   {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 34,
+   "antes": 0.15,
+   "db": -4
+  },
+  {
    "archivo": "audio/efectos/ding.wav",
    "palabra": 37,
    "db": -4
@@ -84,6 +90,12 @@
   {
    "archivo": "audio/efectos/golpe.wav",
    "palabra": 70
+  },
+  {
+   "archivo": "audio/efectos/whoosh.wav",
+   "palabra": 76,
+   "antes": 0.15,
+   "db": -4
   },
   {
    "archivo": "audio/efectos/golpe.wav",

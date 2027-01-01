@@ -30,7 +30,7 @@ PL = [
 pal = json.loads((A.parent / "voz/palabras.json").read_text())
 for x in PL:   # el whoosh del corte sobra si ya hay un golpe pegado a él
     e = x["efectos"]
-    if len(e) > 1 and e[0][0] == "whoosh" and any(pal[y[1] if isinstance(y[1], int) else y[1][0]]["ini"] - pal[x["palabra"]]["ini"] < .6 for y in e[1:]): e.pop(0)
+    if len(e) > 1 and e[0][0] == "whoosh" and any(pal[y[1] if isinstance(y[1], int) else y[1][0]]["ini"] - pal[x["palabra"]]["ini"] < .45 for y in e[1:]): e.pop(0)
 plan = {"plantilla": "robot.html", "comun": {"accent": "#0EA5FF", "labels": [["Robot", ""]], "title": "", "subtitle": "", "tam": "movil"},
  "subtitulos": {"y": 0.70, "tam": 112}, "musica": {"archivo": "audio/musica.wav", "db": -2, "entrada": 0.1, "salida": 0.8}, "planos": PL}
 (A / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
