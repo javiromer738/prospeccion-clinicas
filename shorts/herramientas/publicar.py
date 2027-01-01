@@ -52,6 +52,7 @@ if cu or '--ya' in v:
     if r != '200': sys.exit(f'la subida falla: {r}')
     s, d = c('POST', f"media/uploads/{u['id']}/complete", {}, str(uuid.uuid4())); url = (d if isinstance(d, dict) else {}).get('url') or u.get('url') or u.get('publicUrl')
     print('subido', s, url)
+    if not url: sys.exit('la subida no devuelve dirección')
 else: url = None
 B = [dict(content=sec(n), mediaItems=[dict(type='video', url=url)] if url else [dict(type='video', url='https://media.zernio.com/media/1798580167030_7077655f5f6b2422_contenido_robot-laser.mp4')], platforms=[p]) for n, p in R]
 for b in B:
