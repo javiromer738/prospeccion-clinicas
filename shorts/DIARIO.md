@@ -30,13 +30,13 @@ Cada día, un short vertical de 45-59 s publicado en TikTok (`casas.limpiass`) e
 - 29-12 robot-laser · el láser del robot
 - 30-12 pascales · qué miden y por qué importa el cepillo
 - 01-01 perro-alfombra · el robot que confundió a un perro con una alfombra
+- 02-01 robot-fugado · el robot que se escapó de casa y los sensores de caída
 
 ## Ideas
 - El robot y la caca del perro: por qué algunos la esparcen y cuáles la esquivan
 - El robot barato que «esquiva la mugre»: por qué pasa por encima y no recoge
 - El robot con brazo que recoge calcetines: cómo funciona
 - El gato que viaja en el robot: cuánto peso aguanta y qué le pasa al motor
-- El robot que se escapó de casa: los sensores de caída y el escalón
 - Por qué se queda atascado debajo del sofá
 - Qué hay en tu colchón y qué puede sacar una aspiradora sin cable
 - Por qué la aspiradora sin cable pierde fuerza: la batería y el filtro
