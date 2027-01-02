@@ -1,0 +1,92 @@
+{
+ "planos": [
+  {
+   "clip": "planos/01-gancho.mp4",
+   "palabra": 0
+  },
+  {
+   "clip": "planos/02-adornos.mp4",
+   "palabra": 13
+  },
+  {
+   "clip": "planos/03-cruza.mp4",
+   "palabra": 24
+  },
+  {
+   "clip": "planos/04-hojas.mp4",
+   "palabra": 34
+  },
+  {
+   "clip": "planos/05-visitas.mp4",
+   "palabra": 42
+  },
+  {
+   "clip": "planos/06-hotel.mp4",
+   "palabra": 50
+  },
+  {
+   "clip": "planos/07-seto.mp4",
+   "palabra": 61
+  },
+  {
+   "clip": "planos/08-escalon.mp4",
+   "palabra": 66
+  },
+  {
+   "clip": "planos/09-sensores.mp4",
+   "palabra": 71
+  },
+  {
+   "clip": "planos/10-vuelve.mp4",
+   "palabra": 79
+  },
+  {
+   "clip": "planos/11-hueco.mp4",
+   "palabra": 94
+  },
+  {
+   "clip": "planos/12-escalera.mp4",
+   "palabra": 100
+  },
+  {
+   "clip": "planos/13-umbral.mp4",
+   "palabra": 113
+  },
+  {
+   "clip": "planos/14-negro.mp4",
+   "palabra": 126
+  },
+  {
+   "clip": "planos/15-traga.mp4",
+   "palabra": 134
+  },
+  {
+   "clip": "planos/16-precipicio.mp4",
+   "palabra": 141
+  },
+  {
+   "clip": "planos/17-evita.mp4",
+   "palabra": 149
+  },
+  {
+   "clip": "planos/18-pano.mp4",
+   "palabra": 161
+  },
+  {
+   "clip": "planos/19-portazo.mp4",
+   "palabra": 169
+  },
+  {
+   "clip": "planos/20-zonas.mp4",
+   "palabra": 173
+  },
+  {
+   "clip": "planos/21-final.mp4",
+   "palabra": 184
+  }
+ ],
+ "subtitulos": {
+  "y": 0.7,
+  "tam": 112
+ }
+}

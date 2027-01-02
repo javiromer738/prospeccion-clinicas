@@ -1,0 +1,590 @@
+{
+ "plantilla": "robot.html",
+ "comun": {
+  "accent": "#0EA5FF",
+  "labels": [
+   [
+    "Robot",
+    ""
+   ]
+  ],
+  "title": "",
+  "subtitle": "",
+  "tam": "movil"
+ },
+ "subtitulos": {
+  "y": 0.7,
+  "tam": 112
+ },
+ "musica": {
+  "archivo": "audio/musica.wav",
+  "db": -2,
+  "entrada": 0.1,
+  "salida": 0.8
+ },
+ "planos": [
+  {
+   "nombre": "gancho",
+   "palabra": 0,
+   "spec": {
+    "modo": "gancho"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "pop",
+     0
+    ],
+    [
+     "boing",
+     4,
+     -6
+    ]
+   ],
+   "que": "El robot sale por la puerta de casa"
+  },
+  {
+   "nombre": "adornos",
+   "palabra": 13,
+   "spec": {
+    "modo": "adornos"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "whoosh",
+     [
+      13,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "campana",
+     22,
+     -8
+    ]
+   ],
+   "que": "El árbol de Navidad y el robot que pasa"
+  },
+  {
+   "nombre": "cruza",
+   "palabra": 24,
+   "spec": {
+    "modo": "cruza"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "whoosh",
+     [
+      24,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     28
+    ],
+    [
+     "whoosh",
+     32,
+     -5
+    ]
+   ],
+   "que": "Cruza la puerta abierta"
+  },
+  {
+   "nombre": "hojas",
+   "palabra": 34,
+   "spec": {
+    "modo": "hojas"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "whoosh",
+     [
+      34,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "garabato",
+     37,
+     -9
+    ],
+    [
+     "boing",
+     41,
+     -5
+    ]
+   ],
+   "que": "Aparece en un montón de hojas"
+  },
+  {
+   "nombre": "visitas",
+   "palabra": 42,
+   "spec": {
+    "modo": "visitas"
+   },
+   "ev": {
+    "a": 47
+   },
+   "efectos": [
+    [
+     "subida",
+     44,
+     -9
+    ],
+    [
+     "acierto",
+     47,
+     -5
+    ]
+   ],
+   "que": "El contador sube a 27 millones"
+  },
+  {
+   "nombre": "hotel",
+   "palabra": 50,
+   "spec": {
+    "modo": "hotel"
+   },
+   "ev": {},
+   "efectos": [
+    [
+     "whoosh",
+     [
+      50,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     55
+    ],
+    [
+     "ding",
+     60,
+     -5
+    ]
+   ],
+   "que": "Otro robot sale de un hotel"
+  },
+  {
+   "nombre": "seto",
+   "palabra": 61,
+   "spec": {
+    "modo": "seto"
+   },
+   "ev": {
+    "a": 65
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      61,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     65
+    ]
+   ],
+   "que": "Bajo un seto"
+  },
+  {
+   "nombre": "escalon",
+   "palabra": 66,
+   "spec": {
+    "modo": "escalon"
+   },
+   "ev": {
+    "a": 70
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      66,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "tic",
+     70
+    ]
+   ],
+   "que": "El robot delante de un escalón"
+  },
+  {
+   "nombre": "sensores",
+   "palabra": 71,
+   "spec": {
+    "modo": "sensores"
+   },
+   "ev": {
+    "a": 74
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      71,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "golpe",
+     74
+    ]
+   ],
+   "que": "La panza: los sensores"
+  },
+  {
+   "nombre": "vuelve",
+   "palabra": 79,
+   "spec": {
+    "modo": "vuelve"
+   },
+   "ev": {
+    "a": 92
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      79,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "siseo",
+     81,
+     -9
+    ],
+    [
+     "ding",
+     91,
+     -5
+    ],
+    [
+     "pop",
+     93
+    ]
+   ],
+   "que": "La luz baja, rebota y vuelve"
+  },
+  {
+   "nombre": "hueco",
+   "palabra": 94,
+   "spec": {
+    "modo": "hueco"
+   },
+   "ev": {
+    "a": 99
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      94,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "error",
+     99,
+     -6
+    ]
+   ],
+   "que": "La luz se pierde en el hueco"
+  },
+  {
+   "nombre": "escalera",
+   "palabra": 100,
+   "spec": {
+    "modo": "escalera"
+   },
+   "ev": {
+    "a": 101
+   },
+   "efectos": [
+    [
+     "golpe",
+     100,
+     -4
+    ],
+    [
+     "acierto",
+     112,
+     -7
+    ]
+   ],
+   "que": "Frena ante la escalera y da la vuelta"
+  },
+  {
+   "nombre": "umbral",
+   "palabra": 113,
+   "spec": {
+    "modo": "umbral"
+   },
+   "ev": {
+    "a": 117
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      113,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     117
+    ],
+    [
+     "tic",
+     121
+    ]
+   ],
+   "que": "Cruza una puerta casi sin escalón"
+  },
+  {
+   "nombre": "negro",
+   "palabra": 126,
+   "spec": {
+    "modo": "negro"
+   },
+   "ev": {
+    "a": 133
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      126,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "impacto",
+     133,
+     -6
+    ]
+   ],
+   "que": "Una alfombra negra"
+  },
+  {
+   "nombre": "traga",
+   "palabra": 134,
+   "spec": {
+    "modo": "traga"
+   },
+   "ev": {
+    "a": 138
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      134,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "siseo",
+     138,
+     -8
+    ],
+    [
+     "pop",
+     140
+    ]
+   ],
+   "que": "La alfombra negra se traga la luz"
+  },
+  {
+   "nombre": "precipicio",
+   "palabra": 141,
+   "spec": {
+    "modo": "precipicio"
+   },
+   "ev": {
+    "a": 146
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      141,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "error",
+     148,
+     -7
+    ]
+   ],
+   "que": "El robot cree ver un precipicio"
+  },
+  {
+   "nombre": "evita",
+   "palabra": 149,
+   "spec": {
+    "modo": "evita"
+   },
+   "ev": {
+    "a": 152
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      149,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     153
+    ]
+   ],
+   "que": "El robot rodea la alfombra"
+  },
+  {
+   "nombre": "pano",
+   "palabra": 161,
+   "spec": {
+    "modo": "pano"
+   },
+   "ev": {
+    "a": 165
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      161,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "pop",
+     165
+    ],
+    [
+     "brillo",
+     168,
+     -6
+    ]
+   ],
+   "que": "Un paño limpia los sensores"
+  },
+  {
+   "nombre": "portazo",
+   "palabra": 169,
+   "spec": {
+    "modo": "portazo"
+   },
+   "ev": {
+    "a": 172
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      169,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "golpe",
+     172
+    ]
+   ],
+   "que": "La puerta se cierra"
+  },
+  {
+   "nombre": "zonas",
+   "palabra": 173,
+   "spec": {
+    "modo": "zonas"
+   },
+   "ev": {
+    "a": 182
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      173,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "tic",
+     178
+    ],
+    [
+     "ding",
+     182,
+     -5
+    ]
+   ],
+   "que": "El mapa con una zona prohibida"
+  },
+  {
+   "nombre": "final",
+   "palabra": 184,
+   "spec": {
+    "modo": "final"
+   },
+   "ev": {
+    "url": 187,
+    "bio": 190
+   },
+   "efectos": [
+    [
+     "whoosh",
+     [
+      184,
+      -0.15
+     ],
+     -4
+    ],
+    [
+     "brillo",
+     187,
+     -4
+    ],
+    [
+     "pop",
+     190
+    ]
+   ],
+   "que": "Robot y la web arriba"
+  }
+ ]
+}

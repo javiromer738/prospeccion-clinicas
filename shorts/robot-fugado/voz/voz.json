@@ -1,0 +1,16 @@
+{
+ "idioma": "es-ES",
+ "voz": "diego",
+ "voz_id": "399002e9-7f7d-42d4-a6a8-9b91bd809b9d",
+ "modelo": "sonic-3.6",
+ "texto": "Un robot aspirador se escapó de casa. Y una cámara lo grabó todo. Pasó de verdad. La familia estaba poniendo los adornos de Navidad. El robot encontró la puerta abierta, cruzó y se fue. Apareció días después, en un montón de hojas. El vídeo pasó de veintisiete millones de visitas. Y no es el único: otro se fugó de un hotel, y apareció bajo un seto. Pero ¿no ven el escalón? Debajo llevan unos sensores que miran al suelo. Lanzan una luz que tú no ves y esperan el rebote. Si vuelve, hay suelo. Si no vuelve, hay un hueco: frena y da la vuelta. Por eso no se tira por la escalera. Pero si la puerta casi no tiene escalón, para él es otra habitación. Y esos sensores tienen un enemigo: el negro. Una alfombra negra se traga la luz. Y algunos robots creen que es un precipicio. Si el tuyo no pisa una alfombra oscura, puede ser por eso. Dos trucos: pásales un paño a los sensores, y cierra la puerta. Y antes de comprar uno, mira si deja marcar zonas prohibidas. Los comparamos en casaslimpias punto store. Enlace en la bio.",
+ "palabras": 194,
+ "pps_natural": 3.18,
+ "pps_objetivo": 3.7,
+ "atempo": 1.001,
+ "pausa_max": 0.18,
+ "pps": 3.7,
+ "duracion": 52.469,
+ "caracteres": 1023,
+ "tope": 59.5
+}
