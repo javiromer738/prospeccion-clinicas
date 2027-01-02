@@ -14,7 +14,7 @@ Cada día, un short vertical de 45-59 s publicado en TikTok (`casas.limpiass`) e
    Sonido: `$PY $K/sonido.py efectos <p>/audio/efectos` y `$PY $K/sonido.py musica <p>/audio/musica.wav --dur 60 --bucle`.
 9. **Fotos**: `$H/fotos.sh <proyecto> "01 02" 0.15,0.95 6 300` y míralas todas. Nada importante dentro del recuadro amarillo (ahí van los subtítulos), nada cortado, etiquetas legibles. Corrige antes de renderizar.
 10. **Render** en segundo plano: `$H/render.sh <proyecto>` (unos 12 min). Después `$PY $K/corto.py <proyecto>`, también en segundo plano (unos 3 min): cero avisos en `renders/repaso.txt` (el de la duración no cuenta si pasa de 45 s); mira una tira de fotogramas.
-11. **Textos**: `publicar.txt` con el mismo formato que los anteriores. La línea de la tienda va justo debajo del titular y el aviso de publicidad va siempre. Luego `$PY $K/entregar.py <proyecto>`.
+11. **Textos**: `publicar.txt` con el mismo formato que los anteriores. La línea de la tienda va justo debajo del titular y el aviso de publicidad va siempre. En YouTube, la línea de la tienda es «👉 Compara robots aspiradores en casaslimpias.store (enlace en el perfil)», sin https: con el enlace entero el cuadro de la descripción sale en rojo. Luego `$PY $K/entregar.py <proyecto>`.
 12. **Programar**: `python3 $H/publicar.py <proyecto> --a-las AAAA-MM-DDT19:00` (hora de Madrid). Valida, sube el vídeo y pone las etiquetas de IA y de contenido promocional. Comprueba con `--lista` que salen las dos.
     TikTok puede quedarse en «uploading» un buen rato (hasta 48 h según Zernio): no es un fallo y no se reenvía, saldría dos veces.
 13. Apunta la idea en «Hechos», actualiza `ESTADO.md`, commit y push a la rama.
